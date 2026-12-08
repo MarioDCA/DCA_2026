@@ -503,6 +503,9 @@
   .page-inner .prog li{ margin:.55em 0; }
   .page-inner .prog li::marker{ content:''; }
   .prog .opis{ display:block; color:var(--ink-soft); font-size:.88em; line-height:1.35; }
+
+  .kopiraj{ font:inherit; font-size:.9em; font-weight:700; background:var(--teal); color:#0A1420; border:0; border-radius:8px; padding:4px 12px; margin-left:6px; cursor:pointer; }
+  .kopiraj:hover{ filter:brightness(1.1); }
   .koncnice{ font-family:Consolas,"Courier New",monospace; color:var(--chalk-yellow); }
   @media (max-width:760px){ .vrste{ grid-template-columns:1fr 1fr; } }
 </style>
@@ -524,7 +527,7 @@
       <div class="page-title">📄 1. Kaj je datoteka</div>
       <div class="cols">
         <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:150px;"><div class="d-ime"><div class="d-del"><span class="d-a">dopust</span><span class="d-oz" style="color:var(--teal)">ime datoteke</span></div><div class="d-del"><span class="d-b">.jpg</span><span class="d-oz" style="color:var(--coral)">končnica</span></div></div></div>
-        <div class="card listcard tesen"><ul><li>Datoteka je zapis podatkov v računalniku ali telefonu: fotografija, besedilo, pesem, film ali dokument.</li><li>Vsaka datoteka ima <b>ime</b> in <b>končnico</b>. Končnica je za piko in pove, kakšna vrsta datoteke je.</li><li>Datoteke hranimo v <b>mapah</b>, ki so kot predali v omari.</li></ul></div>
+        <div class="card listcard tesen"><ul><li>Datoteka je zapis podatkov v računalniku ali telefonu: fotografija, besedilo, pesem, film ali dokument.</li><li>Vsaka datoteka ima <b>ime</b> in <b>končnico</b>. Končnica je za piko in pove, kakšna vrsta datoteke je.</li><li>Končnico po navadi sestavljajo <b>3 črke</b>, ponekod <b>4</b> (Word: <span class="koncnice">docx</span>, Excel: <span class="koncnice">xlsx</span>).</li><li>Datoteke hranimo v <b>mapah</b>, ki so kot predali v omari.</li></ul></div>
       </div>
     </div>
   </section>
@@ -532,12 +535,20 @@
   <section class="page" data-page="3">
     <div class="page-inner">
       <div class="page-title">🏷️ 2. Končnica pove vrsto datoteke</div>
-      <div class="card listcard tesen"><ol><li>Windows končnice običajno skrije. Pokažemo jih takole: odprite <b>Raziskovalca</b> (rumena mapa v opravilni vrstici).</li><li>Zgoraj kliknite zavihek <b>Pogled</b>.</li><li>Označite polje <b>Končnice imen datotek</b> (v angleščini <i>File name extensions</i>).</li><li>Imena datotek se zdaj končajo s piko in končnico, na primer <span class="koncnice">dopust.jpg</span>, <span class="koncnice">pesem.mp3</span> ali <span class="koncnice">film.mp4</span>.</li></ol></div>
+      <div class="card listcard tesen"><ol><li>Windows končnice običajno skrije. Pokažemo jih takole: odprite <b>Raziskovalca</b> (rumena mapa v opravilni vrstici).</li><li>Zgoraj kliknite zavihek <b>Pogled</b>.</li><li>Označite polje <b>Končnice imen datotek</b> (v angleščini <i>File name extensions</i>).</li><li>Imena datotek se zdaj končajo s piko in končnico, na primer <span class="koncnice">dopust.jpg</span>, <span class="koncnice">pesem.mp3</span>, <span class="koncnice">film.mp4</span> ali <span class="koncnice">navodila.pdf</span>.</li></ol></div>
       <div class="note coral"><p><b>Pozor:</b> končnice ne spreminjajte ročno. Datoteka se s tem ne pretvori v drugo vrsto in se morda ne bo več odprla.</p></div>
     </div>
   </section>
 
   <section class="page" data-page="4">
+    <div class="page-inner">
+      <div class="page-title">🏷️ 2. Končnica pove vrsto datoteke: primeri</div>
+      <div class="card listcard tesen"><ol start="5"><li>Poskusite odpreti primere datotek. Kliknite ime in datoteka se odpre v novem zavihku:<br>slikovna datoteka: <a class="koncnice" href="datoteke/vijolice.jpg" target="_blank" rel="noopener">vijolice.jpg</a><br>avdio datoteka: <a class="koncnice" href="datoteke/Nad_mestom_se_dani.mp3" target="_blank" rel="noopener">Nad_mestom_se_dani.mp3</a><br>video datoteka: <a class="koncnice" href="datoteke/Primer_video_datoteke.mp4" target="_blank" rel="noopener">Primer_video_datoteke.mp4</a><br>tekstovna datoteka: <a class="koncnice" href="datoteke/obicajna_datoteka.txt" target="_blank" rel="noopener">obicajna_datoteka.txt</a><br>dokument PDF: <a class="koncnice" href="datoteke/AIPro.pdf" target="_blank" rel="noopener">AIPro.pdf</a><br><br>Vsaka datoteka se odpre v svojem (novem) oknu: slika, avdio posnetek, film, tekst ali dokument PDF.<br>Okno lahko po ogledu zaprete, tako da na zavihku kliknete na X.</li></ol></div>
+      <div class="note"><p>Če vam brskalnik ponudi shranjevanje PDF datoteke, namesto da jo odpre, kopirajte ta naslov: <span class="koncnice" id="pdfNaslov">chrome://settings/content/pdfDocuments</span> <button type="button" class="kopiraj" id="kopirajBtn">Kopiraj naslov</button><br>Nato ga prilepite v naslovno vrstico (Ctrl+V) in pritisnite Enter. Izberite možnost <b>Odpri PDF-je v Chromu</b>. Potem ponovno kliknite povezavo AIPro.pdf.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="5">
     <div class="page-inner">
       <div class="page-title">🗂️ 3. Katere vrste datotek poznamo</div>
       <div class="vrste">
@@ -551,7 +562,7 @@
     </div>
   </section>
 
-  <section class="page" data-page="5">
+  <section class="page" data-page="6">
     <div class="page-inner">
       <div class="page-title">🖼️ 4. Slike</div>
       <div class="subtitle">Končnice: <span class="koncnice">.jpg, .png, .gif, .bmp</span>. Fotografije iz telefona so običajno .jpg.</div>
@@ -563,19 +574,20 @@
     </div>
   </section>
 
-  <section class="page" data-page="6">
+  <section class="page" data-page="7">
     <div class="page-inner">
       <div class="page-title">📕 5. Dokumenti PDF</div>
-      <div class="subtitle">Končnice: <span class="koncnice">.pdf</span>. PDF izgleda povsod enako (račun, navodila, obrazec) in je namenjen branju.</div>
+      <div class="subtitle">Končnice: <span class="koncnice">.pdf</span>. PDF je kot natisnjena stran v računalniku: izgleda povsod enako (računalnik, telefon, tablica) in je namenjen branju in tiskanju.</div>
+      <div class="card listcard tesen"><h3>Kaj najdemo v obliki PDF</h3><ul style="columns:2;column-gap:32px;"><li>navodila za uporabo naprav,</li><li>računi, položnice in potrdila iz elektronske pošte,</li><li>zdravstveni izvidi in uradni dokumenti,</li><li>vozni redi, prospekti, elektronske knjige in revije,</li><li>obrazci, ki jih izpolnimo in pošljemo.</li></ul></div>
       <div class="cols">
         <div class="card compare"><h3>Že vgrajeno v Windows 10</h3><ul class="prog"><li><b>Microsoft Edge</b><span class="opis">PDF se odpre kar v brskalniku; besedilo lahko označite, polja v obrazcu izpolnite in dokument natisnete</span></li></ul></div>
         <div class="card warn"><h3>Brezplačna alternativa</h3><ul class="prog"><li><b>Adobe Acrobat Reader</b><span class="opis">uradni in najbolj razširjen bralnik</span></li><li><b>SumatraPDF</b><span class="opis">majhen, hiter in brez nepotrebnih dodatkov</span></li></ul></div>
       </div>
-      <div class="note"><p>PDF dokumenta ne urejamo kot navadnega besedila. Za branje in tiskanje zadostuje že Edge.</p></div>
+      <div class="note"><p>PDF dokumenta ne urejamo kot navadnega besedila. Za branje in tiskanje zadostuje že Edge. Če dokument želimo urejati, pošiljatelja prosimo za različico Word.</p></div>
     </div>
   </section>
 
-  <section class="page" data-page="7">
+  <section class="page" data-page="8">
     <div class="page-inner">
       <div class="page-title">🎬 6. Video</div>
       <div class="subtitle">Končnice: <span class="koncnice">.mp4, .avi, .mkv, .wmv, .mov</span>. Videoposnetki iz telefona so običajno .mp4.</div>
@@ -587,7 +599,7 @@
     </div>
   </section>
 
-  <section class="page" data-page="8">
+  <section class="page" data-page="9">
     <div class="page-inner">
       <div class="page-title">🎵 7. Zvok</div>
       <div class="subtitle">Končnice: <span class="koncnice">.mp3, .wav, .wma, .m4a</span>. Glasba je običajno .mp3.</div>
@@ -599,7 +611,7 @@
     </div>
   </section>
 
-  <section class="page" data-page="9">
+  <section class="page" data-page="10">
     <div class="page-inner">
       <div class="page-title">🔧 8. Če se datoteka ne odpre ali se odpre z napačnim programom</div>
       <div class="card listcard tesen"><ol><li>Z desno tipko miške kliknite datoteko.</li><li>Izberite <b>Odpri z</b> in nato <b>Izberi drugo aplikacijo</b>.</li><li>Na seznamu izberite program, na primer <b>VLC media player</b>.</li><li>Če želite, da se vse datoteke te vrste odslej odpirajo s tem programom, označite kljukico <b>Vedno uporabi to aplikacijo</b> in potrdite z <b>V redu</b>.</li></ol></div>
@@ -607,7 +619,7 @@
     </div>
   </section>
 
-  <section class="page" data-page="10">
+  <section class="page" data-page="11">
     <div class="page-inner">
       <div class="page-title">🛡️ 9. Kje prenesemo brezplačne programe</div>
       <div class="vrste">
@@ -677,6 +689,33 @@
   });
 
   render();
+
+  (function(){
+    const btn = document.getElementById('kopirajBtn');
+    const naslov = document.getElementById('pdfNaslov');
+    if(!btn || !naslov) return;
+    function fallback(t){
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function sporoci(t){
+      btn.textContent = t;
+      setTimeout(() => { btn.textContent = 'Kopiraj naslov'; }, 2500);
+    }
+    btn.addEventListener('click', () => {
+      const t = naslov.textContent.trim();
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(t).then(() => sporoci('Kopirano!'), () => sporoci(fallback(t) ? 'Kopirano!' : 'Označite in kopirajte ročno'));
+      } else {
+        sporoci(fallback(t) ? 'Kopirano!' : 'Označite in kopirajte ročno');
+      }
+    });
+  })();
 </script>
 
 </body>
