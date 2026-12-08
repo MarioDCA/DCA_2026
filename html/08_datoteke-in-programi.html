@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datoteke in programi za njihovo odpiranje</title>
+<style>
+  :root{
+    --navy:#274B72;
+    --navy-deep:#0A1420;
+    --teal:#3FC6C6;
+    --coral:#FFA65C;
+    --paper:#121A24;
+    --panel:#1A2430;
+    --panel-soft:#1E2A38;
+    --ink:#E8EEF4;
+    --ink-soft:#AEBBCC;
+    --line:#2C3A4A;
+    --purple:#A78BFA;
+    --chalk-yellow:#f2cf5b;
+    --chalk-blue:#8ecbe0;
+    --chalk-coral:#ef9d8f;
+    --chalk-green:#a9d6a5;
+    --step-size: 20px;
+    /* imena iz prejšnje različice (uporabljena v telesu strani) */
+    --chalk:var(--ink);
+    --chalk-dim:var(--ink-soft);
+    --n1:#8ecbe0; --n2:#a9d6a5; --n3:#c9a3e0; --n4:#ef9d8f;
+    --n5:#f2cf5b; --n6:#8ecbe0; --n7:#a9d6a5; --n8:#c9a3e0;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:var(--paper);
+    color:var(--ink);
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    font-size: var(--step-size);
+    line-height:1.65;
+    overflow:hidden;
+  }
+  h1,h2,h3{
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    color:var(--ink);
+    line-height:1.2;
+    margin:0 0 .4em 0;
+  }
+  a{color:var(--teal);}
+
+  .deck{ position:relative; width:100vw; height:100vh; }
+
+  .page{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:center;
+    padding:clamp(24px,4.5vh,48px) clamp(20px,4vw,64px) clamp(64px,9vh,90px);
+    background:var(--paper);
+    overflow-y:auto;
+  }
+  .page.active{ display:flex; }
+  .page-inner{
+    width:100%;
+    max-width:1100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(16px,2.6vh,34px);
+    margin-top:-20px;
+  }
+
+  /* Header */
+  header{ text-align:center; padding:20px 0 0; }
+  header h1{
+    font-size:clamp(2.2rem,5vh,3.2rem);
+    margin:0;
+  }
+  h1 span{ color:var(--teal); }
+  .page-title{
+    font-size:clamp(1.5rem, 3vh, 2.2rem);
+    font-weight:700;
+    color:var(--teal);
+    text-align:center;
+    width:100%;
+    border-bottom:3px solid var(--teal);
+    padding-bottom:10px;
+    margin-top:-15px;
+  }
+  .subtitle{
+    font-size:clamp(1rem,1.8vh,1.3rem);
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* Uvodna primerjava: kratkoročni in dolgoročni spomin */
+  .hero{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:clamp(20px,3vw,40px);
+    align-items:center;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(18px,2.6vh,30px);
+    width:100%;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .hero-text .eyebrow{
+    color:var(--teal);
+    font-weight:700;
+    font-size:1.05rem;
+    margin-bottom:6px;
+  }
+  .hero-text p{
+    font-size:clamp(1.05rem,2vh,1.3rem);
+    line-height:1.6;
+    margin:0;
+    color:var(--ink);
+  }
+  .hero-text strong{ color:var(--teal); }
+  .hero-text strong.hl{ color:var(--coral); }
+
+  .deskbox{
+    justify-self:center;
+    width:min(420px,95%);
+    background:var(--panel-soft);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 16px;
+  }
+  .shelf{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .shelf .shelf-label{
+    font-weight:700;
+    font-size:clamp(0.9rem,1.9vh,1.05rem);
+    color:var(--teal);
+    margin-bottom:3px;
+  }
+  .shelf.disk .shelf-label{ color:var(--coral); }
+  .shelf .shelf-desc{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+  .desk-arrow{
+    text-align:center;
+    font-size:1.3rem;
+    color:var(--ink-soft);
+    opacity:0.5;
+    margin:2px 0 10px;
+  }
+
+  /* Steps */
+  .flow{ width:100%; display:flex; flex-direction:column; align-items:center; gap:0; }
+  .step{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:clamp(14px,2.2vh,22px) clamp(16px,2.4vw,26px);
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .step .num{
+    flex:0 0 auto;
+    width:clamp(36px,5.4vh,46px);
+    height:clamp(36px,5.4vh,46px);
+    border-radius:50%;
+    background:var(--step-color, var(--teal));
+    color:var(--paper);
+    font-weight:700;
+    font-size:clamp(1.1rem,2.2vh,1.5rem);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step .body{ flex:1; }
+  .step .title{
+    font-weight:700;
+    font-size:clamp(1.1rem,2.2vh,1.4rem);
+    color:var(--step-color, var(--teal));
+    margin-bottom:4px;
+  }
+  .step .desc{
+    font-size:clamp(1rem,1.9vh,1.25rem);
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .arrow-down{
+    color:var(--ink-soft);
+    font-size:clamp(1.3rem,2.6vh,1.8rem);
+    opacity:0.4;
+    line-height:1;
+    margin:clamp(2px,0.6vh,8px) 0;
+  }
+
+  /* Kartice */
+  .banner{ display:grid; grid-template-columns:1fr; gap:clamp(14px,2.2vh,22px); width:100%; }
+  .cmd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.2vw,22px); width:100%; }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(18px,2.6vh,28px);
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .card.warn{
+    background:rgba(255,166,92,0.07);
+    border-left:5px solid var(--coral);
+  }
+  .card.compare{
+    background:rgba(63,198,198,0.06);
+    border-left:5px solid var(--teal);
+  }
+  .card h3{
+    margin:0 0 10px 0;
+    font-size:clamp(1.1rem,2.2vh,1.4rem);
+  }
+  .card.warn h3{ color:var(--coral); }
+  .card.compare h3{ color:var(--teal); }
+  .card p{
+    margin:0;
+    font-size:clamp(1rem,1.9vh,1.2rem);
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .compare-row{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-size:clamp(0.98rem,1.8vh,1.15rem);
+  }
+  .compare-col{ flex:1; }
+  .compare-col b{ color:var(--chalk-yellow); }
+
+  /* Ukazi */
+  .code{
+    display:inline-block;
+    font-family:Consolas, "Courier New", monospace;
+    background:rgba(0,0,0,0.3);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:4px 10px;
+    color:var(--chalk-yellow);
+    font-size:0.95em;
+  }
+  div.code{
+    display:block;
+    text-align:center;
+    font-size:1.15rem;
+    padding:10px 14px;
+    margin-top:8px;
+  }
+  .code-block{
+    display:block;
+    font-family:Consolas, "Courier New", monospace;
+    background:rgba(0,0,0,0.3);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 16px;
+    color:var(--ink-soft);
+    font-size:0.86rem;
+    line-height:1.5;
+    white-space:pre-wrap;
+    text-align:left;
+    margin-top:10px;
+  }
+  .code-block .hit{ color:var(--chalk-green); font-weight:700; }
+
+  /* Strstrnjena stran (bližnjice) */
+  .compact-page{ gap:clamp(8px,1.4vh,14px) !important; }
+  .compact-page .flow{ gap:8px; }
+  .compact-page .step{
+    padding:clamp(8px,1.2vh,12px) clamp(12px,1.8vw,18px) !important;
+    gap:12px !important;
+  }
+  .compact-page .step .num{
+    width:clamp(26px,4vh,32px) !important;
+    height:clamp(26px,4vh,32px) !important;
+  }
+  .compact-page .step .title{ margin-bottom:2px !important; }
+  .compact-page .cmd-grid{ gap:clamp(8px,1.4vw,14px); }
+  .compact-page .card{ padding:clamp(8px,1.2vh,14px) clamp(12px,1.8vw,18px) !important; }
+  .compact-page .card h3{ margin:0 0 4px 0 !important; }
+  .compact-page div.code{ padding:5px 10px !important; margin-top:4px !important; }
+  .compact-page .code-block{
+    font-size:0.7rem !important;
+    padding:6px 10px !important;
+    line-height:1.25 !important;
+    margin-top:6px !important;
+  }
+
+  /* Diagrami */
+  .diagram-wrap{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(10px,2vh,20px);
+  }
+  .diagram-svg{ width:min(720px,94%); height:auto; }
+  .diagram-svg text{ font-family:"Segoe UI", Verdana, Arial, sans-serif; }
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px clamp(14px,2.4vw,28px);
+    max-width:900px;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:clamp(0.92rem,1.7vh,1.1rem);
+    color:var(--ink);
+  }
+  .legend-dot{
+    width:15px;height:15px;border-radius:50%;
+    flex:0 0 auto;
+    border:2px solid rgba(255,255,255,0.25);
+  }
+
+  .foot-note{
+    text-align:center;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    opacity:0.5;
+    width:100%;
+  }
+
+  /* Navigacija */
+  .nav{
+    position:fixed;
+    left:0; right:0; bottom:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+    z-index:10;
+  }
+  .nav button{
+    background:rgba(255,255,255,0.06);
+    border:2px solid rgba(255,255,255,0.2);
+    color:var(--ink);
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    border-radius:10px;
+    padding:8px 16px;
+    cursor:pointer;
+  }
+  .nav button:hover{ background:rgba(255,255,255,0.12); }
+  .nav button:disabled{ opacity:0.3; cursor:default; }
+  .dots{ display:flex; gap:8px; }
+  .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    border:1.5px solid rgba(255,255,255,0.2);
+    cursor:pointer;
+    padding:0;
+  }
+  .dot.active{ background:var(--teal); border-color:var(--teal); }
+  .page-count{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    min-width:48px;
+    text-align:center;
+  }
+
+  @media (max-width:760px){
+    .hero{ grid-template-columns:1fr; }
+    .deskbox{ order:-1; width:min(460px,98%); }
+    .cmd-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:420px){
+    .shelf .shelf-label{ font-size:0.82rem; }
+    .shelf{ padding:10px 10px; }
+  }
+
+  /* Seznami, opombe in dva stolpca (eOsebna) */
+  .page-inner ul, .page-inner ol{ margin:0; padding-left:1.3em; width:100%; }
+  .page-inner li{ font-size:clamp(1.05rem,2vh,1.3rem); line-height:1.55; margin:.4em 0; color:var(--ink); }
+  .page-inner li::marker{ color:var(--teal); font-weight:700; }
+  .page-inner b{ color:var(--teal); }
+  .card.warn b{ color:var(--coral); }
+  .card.warn li::marker{ color:var(--coral); }
+  .listcard{ width:100%; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.2vw,22px); width:100%; }
+  .note{
+    width:100%;
+    background:rgba(63,198,198,0.07);
+    border-left:5px solid var(--teal);
+    border-radius:8px;
+    padding:12px 18px;
+    font-size:clamp(1rem,1.9vh,1.2rem);
+    line-height:1.5;
+  }
+  .note p{ margin:0; }
+  .note.coral{ background:rgba(255,166,92,0.08); border-left-color:var(--coral); }
+  .note.coral b{ color:var(--coral); }
+  @media (max-width:760px){ .cols{ grid-template-columns:1fr; } }
+
+  /* Povratek na začetno stran */
+  .nav .domov{
+    display:inline-flex; align-items:center; gap:4px;
+    background:rgba(255,255,255,0.06);
+    border:2px solid rgba(255,255,255,0.2);
+    color:var(--ink,#E8EEF4);
+    font-family:"Segoe UI", Verdana, Arial, sans-serif;
+    font-size:1rem; font-weight:700; line-height:1.2;
+    border-radius:10px; padding:8px 12px;
+    text-decoration:none;
+  }
+  .nav .domov:hover{ background:rgba(255,255,255,0.12); }
+  .nav .domov:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+  .nav .domov span{ display:none; }
+  @media (min-width:700px){ .nav .domov span{ display:inline; } }
+
+
+  /* Posnetki zaslona telefona z označbami in povečanim izrezom */
+  .telefoni{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.4vw,30px); width:100%; }
+  .tel{ margin:0; }
+  .par{ display:flex; gap:12px; align-items:center; justify-content:center; }
+  .okvir{ position:relative; display:inline-block; line-height:0; flex:0 0 auto; }
+  .okvir img{ display:block; border-radius:12px; border:1px solid var(--line); }
+  .okvir.zaslon img{ max-height:clamp(200px,40vh,400px); width:auto; }
+  .okvir.izrez{ flex:1 1 0; min-width:0; }
+  .okvir.izrez img{ width:100%; height:auto; max-height:clamp(200px,40vh,400px); object-fit:contain; border-color:var(--teal); border-width:2px; }
+  .znak{ position:absolute; border:4px solid var(--coral); border-radius:12px; box-shadow:0 0 0 3px rgba(0,0,0,.4); }
+  .del{ position:absolute; border:2px dashed var(--teal); border-radius:4px; }
+  .oznaka{ position:absolute; left:8px; top:8px; background:var(--teal); color:#0A1420; font-size:.75rem; font-weight:700; line-height:1.2; padding:2px 8px; border-radius:10px; }
+  .tel figcaption{ font-size:clamp(.9rem,1.7vh,1.1rem); line-height:1.4; color:var(--ink); margin-top:10px; text-align:center; }
+  .tel figcaption b{ color:var(--teal); }
+  @media (max-width:760px){ .telefoni{ grid-template-columns:1fr; } }
+
+  /* Predelava strani o e-pošti: shema na vrhu, ena slika na stran */
+  .shema svg{ width:100%; height:auto; display:block; }
+  .telefoni.ena{ grid-template-columns:1fr; max-width:760px; margin:0 auto; }
+  .telefoni.ena .okvir.zaslon img, .telefoni.ena .okvir.izrez img{ max-height:clamp(160px,30vh,300px); }
+
+  .shema{ width:100%; margin:0; }
+  .cols.sheme{ grid-template-columns:.95fr 1.05fr; align-items:center; }
+  .telefoni.ena .okvir.zaslon img{ height:clamp(170px,34vh,340px); width:auto; max-height:none; }
+  .telefoni.ena .okvir.izrez{ flex:0 0 auto; }
+  .telefoni.ena .okvir.izrez img{ height:clamp(170px,34vh,340px); width:auto; max-height:none; object-fit:fill; }
+  @media (max-width:760px){
+    .cols.sheme{ grid-template-columns:1fr; }
+    .telefoni.ena .okvir.izrez{ flex:1 1 0; }
+    .telefoni.ena .okvir.izrez img{ width:100%; height:auto; }
+  }
+
+  /* Strnjeni okvirji z besedilom (strani 2 do 5): enako besedilo povsod */
+  .listcard.tesen{ padding:clamp(8px,1.2vh,12px) clamp(14px,1.8vw,20px); }
+  .listcard.tesen li{ font-size:clamp(1rem,1.85vh,1.2rem); line-height:1.4; margin:.25em 0; }
+  .cols.desno{ grid-template-columns:.8fr 1.2fr; align-items:start; }
+  /* Stran 2: večji sliki, da je okvir pri gumbu Pošlji dobro viden */
+  /* enaka velikost kot na slednici 3: isti pasovi, enak posnetek zaslona, povečava zapolni preostalo širino */
+  .telefoni.ena.vecja{ width:calc((100% - clamp(14px,2.2vw,22px)) * .625); max-width:none; margin:0 auto; }
+  .telefoni.ena.vecja .okvir.zaslon img{ height:clamp(220px,46vh,460px); width:auto; max-height:none; }
+  .telefoni.ena.vecja .okvir.izrez{ flex:1 1 0; min-width:0; }
+  .telefoni.ena.vecja .okvir.izrez img{ width:100%; height:auto; max-height:none; object-fit:fill; }
+  .telefoni.vecja .znak{ border-width:5px; }
+  @media (max-width:760px){
+    .cols.desno{ grid-template-columns:1fr; }
+    .telefoni.ena.vecja .okvir.izrez img{ width:100%; height:auto; }
+    .telefoni.ena.vecja{ width:100%; }
+  }
+
+  /* Slednica 3 (e-pošta): točki 3 in 4 levo, večji sliki desno */
+  .cols.oz34{ grid-template-columns:.75fr 1.25fr; align-items:center; }
+  .levo{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .telefoni.ena.velika{ max-width:none; margin:0; }
+  .telefoni.ena.velika .okvir.zaslon img{ height:clamp(220px,46vh,460px); width:auto; max-height:none; }
+  .telefoni.ena.velika .okvir.izrez{ flex:1 1 0; min-width:0; }
+  .telefoni.ena.velika .okvir.izrez img{ width:100%; height:auto; max-height:none; object-fit:fill; }
+  @media (max-width:760px){ .cols.oz34{ grid-template-columns:1fr; } }
+
+  .obvestilo{ display:block; width:min(100%,300px); height:auto; margin:8px 0 2px; border-radius:12px; border:1px solid var(--line); }
+
+  .dialog{ display:block; width:min(100%,280px); height:auto; margin:8px 0 2px; border-radius:12px; border:1px solid var(--line); }
+
+  /* Predavanje o datotekah */
+  .d-ime{ display:flex; justify-content:center; font-size:clamp(2.2rem,6vh,3.4rem); font-weight:700; margin:4px 0 44px; line-height:1.2; }
+  .d-del{ position:relative; padding-bottom:6px; }
+  .d-a{ color:var(--teal); border-bottom:5px solid var(--teal); }
+  .d-b{ color:var(--coral); border-bottom:5px solid var(--coral); }
+  .d-oz{ position:absolute; top:100%; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.8rem; font-weight:400; color:var(--ink-soft); margin-top:8px; }
+  .vrste{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:100%; }
+  .vrsta{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+  .vrsta h3{ font-size:1.05rem; margin:0 0 4px; color:var(--teal); }
+  .vrsta .konc{ font-family:Consolas,"Courier New",monospace; color:var(--chalk-yellow); font-size:.95rem; }
+  .vrsta p{ margin:4px 0 0; font-size:.85rem; color:var(--ink-soft); line-height:1.35; }
+  .vrsta b{ color:var(--ink); }
+  .page-inner .prog{ list-style:none; padding:0; margin:0; }
+  .page-inner .prog li{ margin:.55em 0; }
+  .page-inner .prog li::marker{ content:''; }
+  .prog .opis{ display:block; color:var(--ink-soft); font-size:.88em; line-height:1.35; }
+  .koncnice{ font-family:Consolas,"Courier New",monospace; color:var(--chalk-yellow); }
+  @media (max-width:760px){ .vrste{ grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <section class="page active" data-page="1">
+    <div class="page-inner">
+      <header><h1>Datoteke in <span>programi</span> za njihovo odpiranje</h1>
+        <div class="subtitle">Kaj so datoteke, po čem jih ločimo in s katerimi programi jih odpiramo v sistemu Windows 10.</div></header>
+      <div class="note"><p>Predstavili bomo programe, ki so že v sistemu Windows 10, in njihove <b>brezplačne alternative</b>.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="2">
+    <div class="page-inner">
+      <div class="page-title">📄 1. Kaj je datoteka</div>
+      <div class="cols">
+        <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:150px;"><div class="d-ime"><div class="d-del"><span class="d-a">dopust</span><span class="d-oz" style="color:var(--teal)">ime datoteke</span></div><div class="d-del"><span class="d-b">.jpg</span><span class="d-oz" style="color:var(--coral)">končnica</span></div></div></div>
+        <div class="card listcard tesen"><ul><li>Datoteka je zapis podatkov v računalniku ali telefonu: fotografija, besedilo, pesem, film ali dokument.</li><li>Vsaka datoteka ima <b>ime</b> in <b>končnico</b>. Končnica je za piko in pove, kakšna vrsta datoteke je.</li><li>Datoteke hranimo v <b>mapah</b>, ki so kot predali v omari.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="3">
+    <div class="page-inner">
+      <div class="page-title">🏷️ 2. Končnica pove vrsto datoteke</div>
+      <div class="card listcard tesen"><ol><li>Windows končnice običajno skrije. Pokažemo jih takole: odprite <b>Raziskovalca</b> (rumena mapa v opravilni vrstici).</li><li>Zgoraj kliknite zavihek <b>Pogled</b>.</li><li>Označite polje <b>Končnice imen datotek</b> (v angleščini <i>File name extensions</i>).</li><li>Imena datotek se zdaj končajo s piko in končnico, na primer <span class="koncnice">dopust.jpg</span>, <span class="koncnice">pesem.mp3</span> ali <span class="koncnice">film.mp4</span>.</li></ol></div>
+      <div class="note coral"><p><b>Pozor:</b> končnice ne spreminjajte ročno. Datoteka se s tem ne pretvori v drugo vrsto in se morda ne bo več odprla.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="4">
+    <div class="page-inner">
+      <div class="page-title">🗂️ 3. Katere vrste datotek poznamo</div>
+      <div class="vrste">
+        <div class="vrsta"><h3>📝 Besedilo</h3><div class="konc">.txt  .docx  .odt</div><p><b>Beležnica</b> (.txt), Word (.docx, plačljiv) ali brezplačni <b>LibreOffice Writer</b>.</p></div>
+        <div class="vrsta"><h3>🖼️ Slike</h3><div class="konc">.jpg  .png  .gif  .bmp</div><p><b>Fotografije</b>, Paint ali brezplačni <b>IrfanView</b>.</p></div>
+        <div class="vrsta"><h3>📕 Dokumenti PDF</h3><div class="konc">.pdf</div><p><b>Microsoft Edge</b> ali brezplačni <b>Adobe Acrobat Reader</b>.</p></div>
+        <div class="vrsta"><h3>🎬 Video</h3><div class="konc">.mp4  .avi  .mkv  .wmv</div><p><b>Filmi in TV</b> ali brezplačni <b>VLC media player</b>.</p></div>
+        <div class="vrsta"><h3>🎵 Zvok</h3><div class="konc">.mp3  .wav  .wma  .m4a</div><p><b>Media Player</b> ali brezplačni <b>VLC media player</b>.</p></div>
+        <div class="vrsta"><h3>🗜️ Stisnjene mape in programi</h3><div class="konc">.zip  .rar  .exe</div><p>Mapo .zip razpakirate z desnim klikom in <b>Razpakiraj vse</b>. Datoteko .exe zažene program: odprite jo le, če ste jo prenesli sami.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="5">
+    <div class="page-inner">
+      <div class="page-title">🖼️ 4. Slike</div>
+      <div class="subtitle">Končnice: <span class="koncnice">.jpg, .png, .gif, .bmp</span>. Fotografije iz telefona so običajno .jpg.</div>
+      <div class="cols">
+        <div class="card compare"><h3>Že vgrajeno v Windows 10</h3><ul class="prog"><li><b>Fotografije</b><span class="opis">ogled slik, zasuk, obrez in popravek svetlosti</span></li><li><b>Paint</b><span class="opis">preprosto risanje in popravljanje slik</span></li></ul></div>
+        <div class="card warn"><h3>Brezplačna alternativa</h3><ul class="prog"><li><b>IrfanView</b><span class="opis">zelo hiter ogled slik in preprosto urejanje; za domačo uporabo je brezplačen</span></li><li><b>GIMP</b><span class="opis">zmogljivo urejanje slik, podobno plačljivemu Photoshopu</span></li></ul></div>
+      </div>
+      <div class="note"><p>Sliko odprete z dvoklikom. Če se odpre v drugem programu, kot želite, glejte slednico »Če se datoteka ne odpre«.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="6">
+    <div class="page-inner">
+      <div class="page-title">📕 5. Dokumenti PDF</div>
+      <div class="subtitle">Končnice: <span class="koncnice">.pdf</span>. PDF izgleda povsod enako (račun, navodila, obrazec) in je namenjen branju.</div>
+      <div class="cols">
+        <div class="card compare"><h3>Že vgrajeno v Windows 10</h3><ul class="prog"><li><b>Microsoft Edge</b><span class="opis">PDF se odpre kar v brskalniku; besedilo lahko označite, polja v obrazcu izpolnite in dokument natisnete</span></li></ul></div>
+        <div class="card warn"><h3>Brezplačna alternativa</h3><ul class="prog"><li><b>Adobe Acrobat Reader</b><span class="opis">uradni in najbolj razširjen bralnik</span></li><li><b>SumatraPDF</b><span class="opis">majhen, hiter in brez nepotrebnih dodatkov</span></li></ul></div>
+      </div>
+      <div class="note"><p>PDF dokumenta ne urejamo kot navadnega besedila. Za branje in tiskanje zadostuje že Edge.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="7">
+    <div class="page-inner">
+      <div class="page-title">🎬 6. Video</div>
+      <div class="subtitle">Končnice: <span class="koncnice">.mp4, .avi, .mkv, .wmv, .mov</span>. Videoposnetki iz telefona so običajno .mp4.</div>
+      <div class="cols">
+        <div class="card compare"><h3>Že vgrajeno v Windows 10</h3><ul class="prog"><li><b>Filmi in TV</b><span class="opis">predvaja večino videoposnetkov</span></li><li><b>Media Player</b><span class="opis">predvaja videe in glasbo; nekaterih manj običajnih oblik morda ne zna predvajati</span></li></ul></div>
+        <div class="card warn"><h3>Brezplačna alternativa</h3><ul class="prog"><li><b>VLC media player</b><span class="opis">predvaja skoraj vse oblike videa in zvoka; brezplačen in brez oglasov</span></li></ul></div>
+      </div>
+      <div class="note"><p>Če se videoposnetek ne predvaja ali ima zvok brez slike, ga poskusite odpreti z VLC.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="8">
+    <div class="page-inner">
+      <div class="page-title">🎵 7. Zvok</div>
+      <div class="subtitle">Končnice: <span class="koncnice">.mp3, .wav, .wma, .m4a</span>. Glasba je običajno .mp3.</div>
+      <div class="cols">
+        <div class="card compare"><h3>Že vgrajeno v Windows 10</h3><ul class="prog"><li><b>Media Player</b><span class="opis">predvaja pesmi, mape z glasbo in sezname predvajanja</span></li></ul></div>
+        <div class="card warn"><h3>Brezplačna alternativa</h3><ul class="prog"><li><b>VLC media player</b><span class="opis">predvaja zvok in video, vse v enem programu</span></li><li><b>Audacity</b><span class="opis">snemanje in urejanje zvoka, na primer odrežete začetek posnetka; brezplačen</span></li></ul></div>
+      </div>
+      <div class="note"><p>Zvočne datoteke lahko predvajate tudi s pametnim telefonom, ko jih prenesete nanj.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="9">
+    <div class="page-inner">
+      <div class="page-title">🔧 8. Če se datoteka ne odpre ali se odpre z napačnim programom</div>
+      <div class="card listcard tesen"><ol><li>Z desno tipko miške kliknite datoteko.</li><li>Izberite <b>Odpri z</b> in nato <b>Izberi drugo aplikacijo</b>.</li><li>Na seznamu izberite program, na primer <b>VLC media player</b>.</li><li>Če želite, da se vse datoteke te vrste odslej odpirajo s tem programom, označite kljukico <b>Vedno uporabi to aplikacijo</b> in potrdite z <b>V redu</b>.</li></ol></div>
+      <div class="note"><p>Če Windows za neko vrsto datoteke sploh ne najde programa, ponudi iskanje v trgovini Microsoft Store. Napisi v oknih se lahko malo razlikujejo.</p></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="10">
+    <div class="page-inner">
+      <div class="page-title">🛡️ 9. Kje prenesemo brezplačne programe</div>
+      <div class="vrste">
+        <div class="vrsta"><h3>VLC media player</h3><div class="konc">videolan.org</div><p>video in zvok</p></div>
+        <div class="vrsta"><h3>IrfanView</h3><div class="konc">irfanview.com</div><p>ogled slik</p></div>
+        <div class="vrsta"><h3>GIMP</h3><div class="konc">gimp.org</div><p>urejanje slik</p></div>
+        <div class="vrsta"><h3>Adobe Acrobat Reader</h3><div class="konc">get.adobe.com/reader</div><p>branje PDF</p></div>
+        <div class="vrsta"><h3>SumatraPDF</h3><div class="konc">sumatrapdfreader.org</div><p>branje PDF</p></div>
+        <div class="vrsta"><h3>Audacity</h3><div class="konc">audacityteam.org</div><p>urejanje zvoka</p></div>
+      </div>
+      <div class="note coral"><p><b>Pozor:</b> programe prenesite samo z uradne spletne strani. Oglasi z velikim gumbom »Prenesi« v iskalniku niso uradne povezave. Pri nameščanju odstranite kljukice pri dodatnih programih, ki jih ne potrebujete.</p></div>
+      <div class="foot-note">DCA · Računalniška pismenost · Datoteke in programi za njihovo odpiranje</div>
+    </div>
+  </section>
+
+  <div class="nav">
+    <a class="domov" href="../index.html" aria-label="Začetna stran" title="Začetna stran">🏠<span>Začetna stran</span></a>
+    <button id="prevBtn" aria-label="Prejšnja stran">← Nazaj</button>
+    <div class="dots" id="dots"></div>
+    <div class="page-count" id="pageCount"></div>
+    <button id="nextBtn" aria-label="Naslednja stran">Naprej →</button>
+  </div>
+
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCount = document.getElementById('pageCount');
+  let current = 0;
+
+  pages.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Stran ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function render(){
+    pages.forEach((p, i) => p.classList.toggle('active', i === current));
+    Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === pages.length - 1;
+    pageCount.textContent = (current + 1) + ' / ' + pages.length;
+  }
+
+  function goTo(i){
+    current = Math.max(0, Math.min(pages.length - 1, i));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){
+      e.preventDefault();
+      goTo(current + 1);
+    }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){
+      e.preventDefault();
+      goTo(current - 1);
+    }
+  });
+
+  render();
+</script>
+
+</body>
+</html>

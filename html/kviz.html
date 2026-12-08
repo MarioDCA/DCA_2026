@@ -668,6 +668,67 @@ if(!ok){location.replace('../index.html#kvizi');}})();
         }
         
         // ============================================================
+        // VPIS IMENA IN POSILJANJE REZULTATOV V GOOGLE PREGLEDNICO
+        // ============================================================
+        // Sem prilepite naslov spletne aplikacije (Apps Script), ki se konca z /exec
+        const NASLOV_PREGLEDNICE = 'https://script.google.com/macros/s/AKfycbzisKga9EKD7KFku50f-oWd_QyNr46SgEaSqM3exgEvQDOrLuPVTOEOvXcvLieTpOk/exec';
+        let imeUdelezenca = '';
+
+        function vprasajZaIme() {
+            return new Promise(resolve => {
+                const ozadje = document.createElement('div');
+                ozadje.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+                ozadje.innerHTML = `
+                    <div role="dialog" aria-modal="true" aria-labelledby="imeNaslov" style="background:var(--bg-container);color:var(--text-primary);border:2px solid var(--accent);border-radius:16px;padding:28px;max-width:420px;width:100%;text-align:center;">
+                        <h2 id="imeNaslov" style="margin:0 0 12px;">👤 Vpišite svoje ime</h2>
+                        <p style="margin:0 0 16px;color:var(--text-secondary);">Ime se bo zapisalo skupaj z rezultatom kviza.</p>
+                        <input id="imeVnos" type="text" autocomplete="name" maxlength="60" style="width:100%;font-size:20px;padding:12px;border-radius:10px;border:2px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);box-sizing:border-box;">
+                        <div id="imeNapaka" style="color:var(--wrong);min-height:24px;margin-top:8px;"></div>
+                        <button id="imeGumb" style="margin-top:8px;font-size:20px;padding:12px 28px;border:none;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;">Začni kviz</button>
+                    </div>`;
+                document.body.appendChild(ozadje);
+                const vnos = ozadje.querySelector('#imeVnos');
+                try { vnos.value = localStorage.getItem('kvizIme') || ''; } catch (e) {}
+                vnos.focus();
+                const potrdi = () => {
+                    const ime = vnos.value.trim();
+                    if (ime.length < 2) {
+                        ozadje.querySelector('#imeNapaka').textContent = 'Prosimo, vpišite ime (vsaj dve črki).';
+                        return;
+                    }
+                    try { localStorage.setItem('kvizIme', ime); } catch (e) {}
+                    imeUdelezenca = ime;
+                    ozadje.remove();
+                    resolve();
+                };
+                ozadje.querySelector('#imeGumb').addEventListener('click', potrdi);
+                vnos.addEventListener('keydown', e => { if (e.key === 'Enter') potrdi(); });
+            });
+        }
+
+        function posljiRezultat(kvizId, pravilni, skupaj, odstotek, ocena) {
+            if (!NASLOV_PREGLEDNICE) return;
+            try {
+                const naslovEl = document.getElementById('kvizNaslov');
+                fetch(NASLOV_PREGLEDNICE, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        ime: imeUdelezenca,
+                        kviz: kvizId,
+                        naslov: naslovEl ? naslovEl.textContent : kvizId,
+                        skupina: trenutnaKategorija,
+                        pravilni: pravilni,
+                        skupaj: skupaj,
+                        odstotek: Math.round(odstotek),
+                        ocena: ocena
+                    })
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        // ============================================================
         // SPREMENLJIVKE
         // ============================================================
         let kvizPodatki = null;
@@ -985,6 +1046,7 @@ if(!ok){location.replace('../index.html#kvizi');}})();
             
             const kvizIme = getParam('kviz');
             shraniResenKviz(kvizIme);
+            posljiRezultat(kvizIme, pravilni, skupaj, odstotek, ocenaBesedilo);
             
             prikaziRezultat(pravilni, skupaj, odstotek, ocenaBesedilo, ocenaBarva);
         }
@@ -1138,7 +1200,7 @@ if(!ok){location.replace('../index.html#kvizi');}})();
                 return;
             }
             
-            loadQuiz();
+            vprasajZaIme().then(loadQuiz);
         });
     </script>
 </body>

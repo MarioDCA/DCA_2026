@@ -13,6 +13,7 @@
     --muted: #AEBBCC;
     --teal: #3FC6C6;
     --coral: #FFA65C;
+    --yellow: #f2cf5b;
     --err: #ef9d8f;
     --ok: #a9d6a5;
   }
@@ -29,7 +30,8 @@
 
   h1, h2, h3 { font-family: "Segoe UI", Verdana, Arial, sans-serif; font-weight: 700; line-height: 1.25; }
   h1 { font-size: 1.6rem; margin: 0 0 8px; color: var(--teal); border-bottom: 3px solid var(--teal); padding-bottom: 8px; }
-  .podnaslov { color: var(--muted); margin: 0 0 18px; font-size: .9rem; }
+  .podnaslov { color: var(--muted); margin: 0 0 2px; font-size: .9rem; }
+  .zadnja { color: var(--yellow); margin: 0 0 18px; font-size: .9rem; }
 
   .uvod {
     background: rgba(63,198,198,0.06);
@@ -123,6 +125,7 @@
 <main>
   <h1>DCA – Računalniška pismenost</h1>
   <p class="podnaslov">Gradivo za tečajnike. Najprej preberite predavanja po vrstnem redu, nato preverite znanje s kvizi.</p>
+  <p class="zadnja" id="zadnja">Zadnja dodana oz. zadnja obnovljena datoteka: 8 (8. 12. 2026)</p>
 
   <section id="predavanja" aria-labelledby="h-predavanja">
     <h2 id="h-predavanja">Predavanja</h2>
@@ -133,7 +136,7 @@
 
 
   <footer>
-    <span>Zadnja posodobitev: <span id="datum">19. 11. 2026</span> · Ustvarjeno s pomočjo Claude Sonnet 5.5</span>
+    <span>Ustvarjeno s pomočjo Claude Sonnet 5.5</span>
     <span id="zakleniZnovaOkvir" hidden> · <button type="button" id="zakleniZnova">Zakleni znova na tem računalniku</button></span>
   </footer>
 </main>
@@ -196,6 +199,13 @@ const PREDAVANJA = [
     opis: 'Mape in datoteke: spoznavanje okna, nova mapa, preimenovanje, kopiranje, premikanje, brisanje, koš in iskanje.',
     datum: '19. 11. 2026',
     url: 'html/07_windows-raziskovalec.html'
+  },
+  {
+    id: 'datoteke',
+    naslov: 'Datoteke in programi za njihovo odpiranje',
+    opis: 'Kaj so datoteke in končnice, katere vrste poznamo ter s katerimi programi (vgrajenimi in brezplačnimi) jih odpiramo v sistemu Windows 10.',
+    datum: '8. 12. 2026',
+    url: 'html/08_datoteke-in-programi.html'
   }
   /* Novo predavanje dodate tako, da sem prepišete blok { id, naslov, opis, url }.
      Če ga želite zakleniti, dodajte še  hash: '...'  */
@@ -214,8 +224,9 @@ const KVIZI = [
 ];
 
 /* ========================================================================== */
-/* Datum zadnje posodobitve: popravite ob vsaki spremembi strani */
-const ZADNJA_POSODOBITEV = '19. 11. 2026';
+/* Številka zadnje dodane ali obnovljene datoteke (kot je na seznamu) in datum: popravite ob vsaki spremembi */
+const ZADNJA_DATOTEKA = 8;
+const ZADNJA_DATUM = '8. 12. 2026';
 
 const SOL = 'dca2026:';
 const SHRAMBA = 'dca_odklep';
@@ -343,7 +354,7 @@ document.getElementById('zakleniZnova').addEventListener('click', function () {
   osvezi();
 });
 
-document.getElementById('datum').textContent = ZADNJA_POSODOBITEV;
+document.getElementById('zadnja').textContent = 'Zadnja dodana oz. zadnja obnovljena datoteka: ' + ZADNJA_DATOTEKA + ' (' + ZADNJA_DATUM + ')';
 osvezi();
 
 /* Preusmeritev iz kviz.html / kvizi.html brez ključa: pokaži polje za ključ */
