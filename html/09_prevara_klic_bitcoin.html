@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kličejo vas, da imate bitcoine</title>
+<style>
+  :root{
+    --navy:#274B72;
+    --navy-deep:#0A1420;
+    --teal:#3FC6C6;
+    --coral:#FFA65C;
+    --paper:#121A24;
+    --panel:#1A2430;
+    --panel-soft:#1E2A38;
+    --ink:#E8EEF4;
+    --ink-soft:#AEBBCC;
+    --line:#2C3A4A;
+    --purple:#A78BFA;
+    --chalk-yellow:#f2cf5b;
+    --chalk-blue:#8ecbe0;
+    --chalk-coral:#ef9d8f;
+    --chalk-green:#a9d6a5;
+    --step-size: 20px;
+    /* imena iz prejšnje različice (uporabljena v telesu strani) */
+    --chalk:var(--ink);
+    --chalk-dim:var(--ink-soft);
+    --n1:#8ecbe0; --n2:#a9d6a5; --n3:#c9a3e0; --n4:#ef9d8f;
+    --n5:#f2cf5b; --n6:#8ecbe0; --n7:#a9d6a5; --n8:#c9a3e0;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:var(--paper);
+    color:var(--ink);
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    font-size: var(--step-size);
+    line-height:1.65;
+    overflow:hidden;
+  }
+  h1,h2,h3{
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    color:var(--ink);
+    line-height:1.2;
+    margin:0 0 .4em 0;
+  }
+  a{color:var(--teal);}
+
+  .deck{ position:relative; width:100vw; height:100vh; }
+
+  .page{
+    position:absolute;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:center;
+    padding:clamp(24px,4.5vh,48px) clamp(20px,4vw,64px) clamp(64px,9vh,90px);
+    background:var(--paper);
+    overflow-y:auto;
+  }
+  .page.active{ display:flex; }
+  .page-inner{
+    width:100%;
+    max-width:1100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(16px,2.6vh,34px);
+    margin-top:-20px;
+  }
+
+  /* Header */
+  header{ text-align:center; padding:20px 0 0; }
+  header h1{
+    font-size:clamp(2.2rem,5vh,3.2rem);
+    margin:0;
+  }
+  h1 span{ color:var(--teal); }
+  .page-title{
+    font-size:clamp(1.5rem, 3vh, 2.2rem);
+    font-weight:700;
+    color:var(--teal);
+    text-align:center;
+    width:100%;
+    border-bottom:3px solid var(--teal);
+    padding-bottom:10px;
+    margin-top:-15px;
+  }
+  .subtitle{
+    font-size:clamp(1rem,1.8vh,1.3rem);
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* Uvodna primerjava: kratkoročni in dolgoročni spomin */
+  .hero{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:clamp(20px,3vw,40px);
+    align-items:center;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(18px,2.6vh,30px);
+    width:100%;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .hero-text .eyebrow{
+    color:var(--teal);
+    font-weight:700;
+    font-size:1.05rem;
+    margin-bottom:6px;
+  }
+  .hero-text p{
+    font-size:clamp(1.05rem,2vh,1.3rem);
+    line-height:1.6;
+    margin:0;
+    color:var(--ink);
+  }
+  .hero-text strong{ color:var(--teal); }
+  .hero-text strong.hl{ color:var(--coral); }
+
+  .deskbox{
+    justify-self:center;
+    width:min(420px,95%);
+    background:var(--panel-soft);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 16px;
+  }
+  .shelf{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .shelf .shelf-label{
+    font-weight:700;
+    font-size:clamp(0.9rem,1.9vh,1.05rem);
+    color:var(--teal);
+    margin-bottom:3px;
+  }
+  .shelf.disk .shelf-label{ color:var(--coral); }
+  .shelf .shelf-desc{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+  .desk-arrow{
+    text-align:center;
+    font-size:1.3rem;
+    color:var(--ink-soft);
+    opacity:0.5;
+    margin:2px 0 10px;
+  }
+
+  /* Steps */
+  .flow{ width:100%; display:flex; flex-direction:column; align-items:center; gap:0; }
+  .step{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:clamp(14px,2.2vh,22px) clamp(16px,2.4vw,26px);
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .step .num{
+    flex:0 0 auto;
+    width:clamp(36px,5.4vh,46px);
+    height:clamp(36px,5.4vh,46px);
+    border-radius:50%;
+    background:var(--step-color, var(--teal));
+    color:var(--paper);
+    font-weight:700;
+    font-size:clamp(1.1rem,2.2vh,1.5rem);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step .body{ flex:1; }
+  .step .title{
+    font-weight:700;
+    font-size:clamp(1.1rem,2.2vh,1.4rem);
+    color:var(--step-color, var(--teal));
+    margin-bottom:4px;
+  }
+  .step .desc{
+    font-size:clamp(1rem,1.9vh,1.25rem);
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .arrow-down{
+    color:var(--ink-soft);
+    font-size:clamp(1.3rem,2.6vh,1.8rem);
+    opacity:0.4;
+    line-height:1;
+    margin:clamp(2px,0.6vh,8px) 0;
+  }
+
+  /* Kartice */
+  .banner{ display:grid; grid-template-columns:1fr; gap:clamp(14px,2.2vh,22px); width:100%; }
+  .cmd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.2vw,22px); width:100%; }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(18px,2.6vh,28px);
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .card.warn{
+    background:rgba(255,166,92,0.07);
+    border-left:5px solid var(--coral);
+  }
+  .card.compare{
+    background:rgba(63,198,198,0.06);
+    border-left:5px solid var(--teal);
+  }
+  .card h3{
+    margin:0 0 10px 0;
+    font-size:clamp(1.1rem,2.2vh,1.4rem);
+  }
+  .card.warn h3{ color:var(--coral); }
+  .card.compare h3{ color:var(--teal); }
+  .card p{
+    margin:0;
+    font-size:clamp(1rem,1.9vh,1.2rem);
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .compare-row{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-size:clamp(0.98rem,1.8vh,1.15rem);
+  }
+  .compare-col{ flex:1; }
+  .compare-col b{ color:var(--chalk-yellow); }
+
+  /* Ukazi */
+  .code{
+    display:inline-block;
+    font-family:Consolas, "Courier New", monospace;
+    background:rgba(0,0,0,0.3);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:4px 10px;
+    color:var(--chalk-yellow);
+    font-size:0.95em;
+  }
+  div.code{
+    display:block;
+    text-align:center;
+    font-size:1.15rem;
+    padding:10px 14px;
+    margin-top:8px;
+  }
+  .code-block{
+    display:block;
+    font-family:Consolas, "Courier New", monospace;
+    background:rgba(0,0,0,0.3);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 16px;
+    color:var(--ink-soft);
+    font-size:0.86rem;
+    line-height:1.5;
+    white-space:pre-wrap;
+    text-align:left;
+    margin-top:10px;
+  }
+  .code-block .hit{ color:var(--chalk-green); font-weight:700; }
+
+  /* Strstrnjena stran (bližnjice) */
+  .compact-page{ gap:clamp(8px,1.4vh,14px) !important; }
+  .compact-page .flow{ gap:8px; }
+  .compact-page .step{
+    padding:clamp(8px,1.2vh,12px) clamp(12px,1.8vw,18px) !important;
+    gap:12px !important;
+  }
+  .compact-page .step .num{
+    width:clamp(26px,4vh,32px) !important;
+    height:clamp(26px,4vh,32px) !important;
+  }
+  .compact-page .step .title{ margin-bottom:2px !important; }
+  .compact-page .cmd-grid{ gap:clamp(8px,1.4vw,14px); }
+  .compact-page .card{ padding:clamp(8px,1.2vh,14px) clamp(12px,1.8vw,18px) !important; }
+  .compact-page .card h3{ margin:0 0 4px 0 !important; }
+  .compact-page div.code{ padding:5px 10px !important; margin-top:4px !important; }
+  .compact-page .code-block{
+    font-size:0.7rem !important;
+    padding:6px 10px !important;
+    line-height:1.25 !important;
+    margin-top:6px !important;
+  }
+
+  /* Diagrami */
+  .diagram-wrap{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(10px,2vh,20px);
+  }
+  .diagram-svg{ width:min(720px,94%); height:auto; }
+  .diagram-svg text{ font-family:"Segoe UI", Verdana, Arial, sans-serif; }
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px clamp(14px,2.4vw,28px);
+    max-width:900px;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:clamp(0.92rem,1.7vh,1.1rem);
+    color:var(--ink);
+  }
+  .legend-dot{
+    width:15px;height:15px;border-radius:50%;
+    flex:0 0 auto;
+    border:2px solid rgba(255,255,255,0.25);
+  }
+
+  .foot-note{
+    text-align:center;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    opacity:0.5;
+    width:100%;
+  }
+
+  /* Navigacija */
+  .nav{
+    position:fixed;
+    left:0; right:0; bottom:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+    z-index:10;
+  }
+  .nav button{
+    background:rgba(255,255,255,0.06);
+    border:2px solid rgba(255,255,255,0.2);
+    color:var(--ink);
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    border-radius:10px;
+    padding:8px 16px;
+    cursor:pointer;
+  }
+  .nav button:hover{ background:rgba(255,255,255,0.12); }
+  .nav button:disabled{ opacity:0.3; cursor:default; }
+  .dots{ display:flex; gap:8px; }
+  .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    border:1.5px solid rgba(255,255,255,0.2);
+    cursor:pointer;
+    padding:0;
+  }
+  .dot.active{ background:var(--teal); border-color:var(--teal); }
+  .page-count{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    min-width:48px;
+    text-align:center;
+  }
+
+  @media (max-width:760px){
+    .hero{ grid-template-columns:1fr; }
+    .deskbox{ order:-1; width:min(460px,98%); }
+    .cmd-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:420px){
+    .shelf .shelf-label{ font-size:0.82rem; }
+    .shelf{ padding:10px 10px; }
+  }
+
+  /* Seznami, opombe in dva stolpca (eOsebna) */
+  .page-inner ul, .page-inner ol{ margin:0; padding-left:1.3em; width:100%; }
+  .page-inner li{ font-size:clamp(1.05rem,2vh,1.3rem); line-height:1.55; margin:.4em 0; color:var(--ink); }
+  .page-inner li::marker{ color:var(--teal); font-weight:700; }
+  .page-inner b{ color:var(--teal); }
+  .card.warn b{ color:var(--coral); }
+  .card.warn li::marker{ color:var(--coral); }
+  .listcard{ width:100%; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.2vw,22px); width:100%; }
+  .note{
+    width:100%;
+    background:rgba(63,198,198,0.07);
+    border-left:5px solid var(--teal);
+    border-radius:8px;
+    padding:12px 18px;
+    font-size:clamp(1rem,1.9vh,1.2rem);
+    line-height:1.5;
+  }
+  .note p{ margin:0; }
+  .note.coral{ background:rgba(255,166,92,0.08); border-left-color:var(--coral); }
+  .note.coral b{ color:var(--coral); }
+  @media (max-width:760px){ .cols{ grid-template-columns:1fr; } }
+
+  /* Povratek na začetno stran */
+  .nav .domov{
+    display:inline-flex; align-items:center; gap:4px;
+    background:rgba(255,255,255,0.06);
+    border:2px solid rgba(255,255,255,0.2);
+    color:var(--ink,#E8EEF4);
+    font-family:"Segoe UI", Verdana, Arial, sans-serif;
+    font-size:1rem; font-weight:700; line-height:1.2;
+    border-radius:10px; padding:8px 12px;
+    text-decoration:none;
+  }
+  .nav .domov:hover{ background:rgba(255,255,255,0.12); }
+  .nav .domov:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+  .nav .domov span{ display:none; }
+  @media (min-width:700px){ .nav .domov span{ display:inline; } }
+
+
+  /* Posnetki zaslona telefona z označbami in povečanim izrezom */
+  .telefoni{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.4vw,30px); width:100%; }
+  .tel{ margin:0; }
+  .par{ display:flex; gap:12px; align-items:center; justify-content:center; }
+  .okvir{ position:relative; display:inline-block; line-height:0; flex:0 0 auto; }
+  .okvir img{ display:block; border-radius:12px; border:1px solid var(--line); }
+  .okvir.zaslon img{ max-height:clamp(200px,40vh,400px); width:auto; }
+  .okvir.izrez{ flex:1 1 0; min-width:0; }
+  .okvir.izrez img{ width:100%; height:auto; max-height:clamp(200px,40vh,400px); object-fit:contain; border-color:var(--teal); border-width:2px; }
+  .znak{ position:absolute; border:4px solid var(--coral); border-radius:12px; box-shadow:0 0 0 3px rgba(0,0,0,.4); }
+  .del{ position:absolute; border:2px dashed var(--teal); border-radius:4px; }
+  .oznaka{ position:absolute; left:8px; top:8px; background:var(--teal); color:#0A1420; font-size:.75rem; font-weight:700; line-height:1.2; padding:2px 8px; border-radius:10px; }
+  .tel figcaption{ font-size:clamp(.9rem,1.7vh,1.1rem); line-height:1.4; color:var(--ink); margin-top:10px; text-align:center; }
+  .tel figcaption b{ color:var(--teal); }
+  @media (max-width:760px){ .telefoni{ grid-template-columns:1fr; } }
+
+  /* Predelava strani o e-pošti: shema na vrhu, ena slika na stran */
+  .shema svg{ width:100%; height:auto; display:block; }
+  .telefoni.ena{ grid-template-columns:1fr; max-width:760px; margin:0 auto; }
+  .telefoni.ena .okvir.zaslon img, .telefoni.ena .okvir.izrez img{ max-height:clamp(160px,30vh,300px); }
+
+  .shema{ width:100%; margin:0; }
+  .cols.sheme{ grid-template-columns:.95fr 1.05fr; align-items:center; }
+  .telefoni.ena .okvir.zaslon img{ height:clamp(170px,34vh,340px); width:auto; max-height:none; }
+  .telefoni.ena .okvir.izrez{ flex:0 0 auto; }
+  .telefoni.ena .okvir.izrez img{ height:clamp(170px,34vh,340px); width:auto; max-height:none; object-fit:fill; }
+  @media (max-width:760px){
+    .cols.sheme{ grid-template-columns:1fr; }
+    .telefoni.ena .okvir.izrez{ flex:1 1 0; }
+    .telefoni.ena .okvir.izrez img{ width:100%; height:auto; }
+  }
+
+  /* Strnjeni okvirji z besedilom (strani 2 do 5): enako besedilo povsod */
+  .listcard.tesen{ padding:clamp(8px,1.2vh,12px) clamp(14px,1.8vw,20px); }
+  .listcard.tesen li{ font-size:clamp(1rem,1.85vh,1.2rem); line-height:1.4; margin:.25em 0; }
+  .cols.desno{ grid-template-columns:.8fr 1.2fr; align-items:start; }
+  /* Stran 2: večji sliki, da je okvir pri gumbu Pošlji dobro viden */
+  /* enaka velikost kot na slednici 3: isti pasovi, enak posnetek zaslona, povečava zapolni preostalo širino */
+  .telefoni.ena.vecja{ width:calc((100% - clamp(14px,2.2vw,22px)) * .625); max-width:none; margin:0 auto; }
+  .telefoni.ena.vecja .okvir.zaslon img{ height:clamp(220px,46vh,460px); width:auto; max-height:none; }
+  .telefoni.ena.vecja .okvir.izrez{ flex:1 1 0; min-width:0; }
+  .telefoni.ena.vecja .okvir.izrez img{ width:100%; height:auto; max-height:none; object-fit:fill; }
+  .telefoni.vecja .znak{ border-width:5px; }
+  @media (max-width:760px){
+    .cols.desno{ grid-template-columns:1fr; }
+    .telefoni.ena.vecja .okvir.izrez img{ width:100%; height:auto; }
+    .telefoni.ena.vecja{ width:100%; }
+  }
+
+  /* Slednica 3 (e-pošta): točki 3 in 4 levo, večji sliki desno */
+  .cols.oz34{ grid-template-columns:.75fr 1.25fr; align-items:center; }
+  .levo{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .telefoni.ena.velika{ max-width:none; margin:0; }
+  .telefoni.ena.velika .okvir.zaslon img{ height:clamp(220px,46vh,460px); width:auto; max-height:none; }
+  .telefoni.ena.velika .okvir.izrez{ flex:1 1 0; min-width:0; }
+  .telefoni.ena.velika .okvir.izrez img{ width:100%; height:auto; max-height:none; object-fit:fill; }
+  @media (max-width:760px){ .cols.oz34{ grid-template-columns:1fr; } }
+
+  .obvestilo{ display:block; width:min(100%,300px); height:auto; margin:8px 0 2px; border-radius:12px; border:1px solid var(--line); }
+
+  .dialog{ display:block; width:min(100%,280px); height:auto; margin:8px 0 2px; border-radius:12px; border:1px solid var(--line); }
+
+  /* Predavanje o datotekah */
+  .d-ime{ display:flex; justify-content:center; font-size:clamp(2.2rem,6vh,3.4rem); font-weight:700; margin:4px 0 44px; line-height:1.2; }
+  .d-del{ position:relative; padding-bottom:6px; }
+  .d-a{ color:var(--teal); border-bottom:5px solid var(--teal); }
+  .d-b{ color:var(--coral); border-bottom:5px solid var(--coral); }
+  .d-oz{ position:absolute; top:100%; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.8rem; font-weight:400; color:var(--ink-soft); margin-top:8px; }
+  .vrste{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:100%; }
+  .vrsta{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+  .vrsta h3{ font-size:1.05rem; margin:0 0 4px; color:var(--teal); }
+  .vrsta .konc{ font-family:Consolas,"Courier New",monospace; color:var(--chalk-yellow); font-size:.95rem; }
+  .vrsta p{ margin:4px 0 0; font-size:.85rem; color:var(--ink-soft); line-height:1.35; }
+  .vrsta b{ color:var(--ink); }
+  .page-inner .prog{ list-style:none; padding:0; margin:0; }
+  .page-inner .prog li{ margin:.55em 0; }
+  .page-inner .prog li::marker{ content:''; }
+  .prog .opis{ display:block; color:var(--ink-soft); font-size:.88em; line-height:1.35; }
+
+  .kopiraj{ font:inherit; font-size:.9em; font-weight:700; background:var(--teal); color:#0A1420; border:0; border-radius:8px; padding:4px 12px; margin-left:6px; cursor:pointer; }
+  .kopiraj:hover{ filter:brightness(1.1); }
+  .koncnice{ font-family:Consolas,"Courier New",monospace; color:var(--chalk-yellow); }
+  @media (max-width:760px){ .vrste{ grid-template-columns:1fr 1fr; } }
+
+  /* Posnetki Raziskovalca z označbami */
+  .okv{ position:relative; display:block; width:min(100%,940px); margin:8px 0 4px; line-height:0; }
+  .okv img{ display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); }
+  .okv .znak{ border-width:4px; border-radius:6px; }
+  .page-inner b.rum{ color:var(--chalk-yellow); }
+
+  /* Posnetki oken (Windows 11) */
+  .cols.sl11a{ grid-template-columns:1.25fr .75fr; align-items:center; }
+  .slike2{ display:flex; gap:14px; justify-content:center; align-items:flex-start; width:100%; flex-wrap:wrap; }
+  .okv.vis{ display:inline-block; width:auto; margin:0; }
+  .okv.vis img{ width:auto; height:clamp(200px,40vh,380px); }
+  .o, .page-inner b.o{ color:var(--coral); }
+  /* Slednice 5–7: posnetki zaslona povečani za 30 % */
+  .page[data-page="5"] .okv.vis img,
+  .page[data-page="6"] .okv.vis img,
+  .page[data-page="7"] .okv.vis img{ height:calc(clamp(200px,40vh,380px) * 1.3); }
+  @media (max-width:760px){
+    .cols.sl11a{ grid-template-columns:1fr; }
+    .okv.vis img{ width:min(100%,300px); height:auto; }
+    .page[data-page="5"] .okv.vis img,
+    .page[data-page="6"] .okv.vis img,
+    .page[data-page="7"] .okv.vis img{ height:auto; }
+  }
+
+  .rum2{ color:var(--chalk-yellow); }
+  .vrsta a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .vrsta h3 a{ color:var(--teal); }
+  .vrsta .konc a{ color:var(--chalk-yellow); }
+  .vrsta a:hover{ filter:brightness(1.2); }
+
+  /* Nastavitve za PDF v Chromu */
+  .dve{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2.4vw,28px); width:100%; }
+  .pdf{ margin:0; }
+  .okv.sir{ width:100%; }
+  .pdf figcaption{ font-size:clamp(.9rem,1.7vh,1.1rem); line-height:1.4; margin-top:8px; }
+  .pdf figcaption b{ color:var(--teal); }
+  @media (max-width:760px){ .dve{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="page active" data-page="1"><div class="page-inner"><header><h1>Kličejo vas, da imate <span>bitcoine</span></h1><div class="subtitle">Kako prepoznamo telefonsko prevaro in kaj storimo.</div></header><div class="card warn" style="width:100%"><h3>📞 Zazvoni telefon</h3><p>Prijazen glas pravi: »Našli smo vaš pozabljeni račun. Na njem je (recimo) 8000 evrov!«<br>Ali pa: »Z vašim računom se v zadnjem času nič ne dogaja. Vam lahko kaj svetujemo?«</p><h3 style="margin:14px 0 0">Kaj bi naredili vi?</h3></div></div></section>
+<section class="page" data-page="2"><div class="page-inner"><div class="page-title">🪙 1. Kaj je bitcoin</div><div class="card listcard"><ul><li>Denar, ki obstaja samo v <b>računalniški obliki</b>. Kovancev in bankovcev nima.</li><li>Njegova vrednost se hitro spreminja.</li><li>Prevaranti ga radi omenjajo, ker ga veliko ljudi slabo pozna.</li></ul></div></div></section>
+<section class="page" data-page="3"><div class="page-inner"><div class="page-title">🎁 2. Kaj vam obljubijo</div><div class="card listcard"><ul><li>Pred leti naj bi odprli račun in vanj vložili 250 evrov.</li><li>Denar naj bi zrasel recimo na 8000 evrov.</li><li><b>Ponudijo, da ga nakažejo na vaš bančni račun.</b></li></ul></div><div class="card warn" style="width:100%"><h3>Resnica</h3><p>Denarja dejansko ni.</p></div></div></section>
+<section class="page" data-page="4"><div class="page-inner"><div class="page-title">🎭 3. Zakaj zveni verjetno</div><div class="card listcard"><ul><li>Poznajo vaše ime in elektronski naslov.</li><li>Govorijo slovensko, pogosto s tujim naglasom.</li><li>Na zaslonu se lahko pokaže domača številka (+386...), ki je ponarejena.</li></ul></div></div></section>
+<section class="page" data-page="5"><div class="page-inner"><div class="page-title">🤖 4. Prvi klic: računalniški glas</div><div class="card listcard"><ul><li>Prvi klic je lahko <b>samodejni posnetek</b>.</li><li>Ob dobrem poslušanju lahko zaznate, da gre za računalniško ustvarjen govor.</li><li>Lahko zahtevajo: »Počakajte na prevezavo.«</li></ul></div><div class="card warn" style="width:100%"><h3>⚠️ Že to je sumljivo</h3><p>Ne čakajte na prevezavo. <b>Prekinite klic.</b> Če se klic z iste številke kmalu ponovi, številko blokirajte.</p></div></div></section>
+<section class="page" data-page="6"><div class="page-inner"><div class="page-title">🚫 5. Kako blokiramo številko</div><div class="cmd-grid"><div class="card compare"><h3>Telefon Android</h3><p>1. Odprite <b>Telefon</b>.<br>2. Med nedavnimi klici pridržite prst na številki.<br>3. Izberite <b>Blokiraj</b> ali <b>Prijavi kot neželeno</b>.<br>Na telefonih Samsung: tapnite številko, nato <b>Podrobnosti</b> in <b>Blokiraj</b>.</p></div><div class="card compare"><h3>Telefon iPhone</h3><p>1. Odprite <b>Telefon</b>, nato <b>Nedavni</b>.<br>2. Ob številki tapnite <b>črko i v krogcu</b>.<br>3. Pomaknite se navzdol in izberite <b>Blokiraj</b>.</p></div></div><div class="card warn" style="width:100%"><h3>Dobro je vedeti</h3><p>Imena gumbov se med telefoni nekoliko razlikujejo. Ker je številka lahko ponarejena, vas lahko prevaranti pokličejo z druge.</p></div></div></section>
+<section class="page" data-page="7"><div class="page-inner"><div class="page-title">🪤 6. Past</div><div class="card listcard"><ul><li>Rečejo: »Postopek je zapleten. Vam bomo pomagali.«</li><li>Prosijo, da namestite program, na primer <b>AnyDesk</b> ali <b>TeamViewer</b>.</li></ul></div><div class="card warn" style="width:100%"><h3>Nevarnost</h3><p>S tem programom tujec upravlja vaš računalnik ali telefon.</p></div></div></section>
+<section class="page" data-page="8"><div class="page-inner"><div class="page-title">💸 7. Kaj se zgodi potem</div><div class="card listcard"><ol><li>Pokažejo vam lažno stran z vašim »denarjem«.</li><li>Prosijo za podatke kartice ali vstop v spletno banko.</li><li>Zakrijejo zaslon, da ne vidite, kaj delajo.</li><li>Prenesejo vaš denar drugam.</li></ol></div></div></section>
+<section class="page" data-page="9"><div class="page-inner"><div class="page-title">🚩 8. Štirje opozorilni znaki</div><div class="card listcard"><ul><li>Denar, za katerega niste vedeli.</li><li>Prošnja, da nekaj namestite.</li><li>Vprašanje po kartici ali spletni banki.</li><li>Prošnja za fotografijo osebnega dokumenta.</li></ul></div></div></section>
+<section class="page" data-page="10"><div class="page-inner"><div class="page-title">🛡️ 9. Kaj storim</div><div class="card warn" style="width:100%"><h3>Takoj prekinem klic</h3><p>Ničesar ne namestim in ne povem nobenega podatka.</p></div><div class="card listcard"><ul><li>Če kličejo znova, se ne oglasim in številko blokiram.</li><li>Če grozijo, ne odgovarjam in o tem povem bližnjim.</li></ul></div></div></section>
+<section class="page" data-page="11"><div class="page-inner"><div class="page-title">🆘 10. Če se je že zgodilo</div><div class="card listcard"><ol><li><b>Takoj pokličite svojo banko</b>, najbolje z drugega telefona.</li><li>Prijavite na policijo, na številko <b>113</b>.</li><li>Na napravi izklopite internet in počakajte na navodila.</li><li>Gesla zamenjajte na drugi, varni napravi.</li></ol></div><div class="card warn" style="width:100%"><h3>Prosite za pomoč</h3><p>Nasede lahko vsak.</p></div></div></section>
+<section class="page" data-page="12"><div class="page-inner"><div class="page-title">✅ 11. Vaja: prevara ali ne?</div><div class="card q" style="width:100%"><p>Neznanec prosi, da namestite AnyDesk, da dobite svoj denar.</p><button class="odg" data-ok="1">Prevara</button> <button class="odg" data-ok="0">Ni prevara</button> <b aria-live="polite"></b></div><div class="card q" style="width:100%"><p>Klicatelj s slovensko številko želi številko vaše kartice.</p><button class="odg" data-ok="1">Prevara</button> <button class="odg" data-ok="0">Ni prevara</button> <b aria-live="polite"></b></div><div class="card q" style="width:100%"><p>Vnuk, ki ste ga sami poklicali, vam pomaga posodobiti telefon.</p><button class="odg" data-ok="0">Prevara</button> <button class="odg" data-ok="1">Ni prevara</button> <b aria-live="polite"></b></div><div class="foot-note" style="opacity:1">Povzeto po: <a href="https://www.varninainternetu.si/klicejo-vas-da-imate-bitcoine-na-vasem-racunu/" target="_blank" rel="noopener">Varni na internetu</a></div></div></section>
+
+
+  <div class="nav">
+    <a class="domov" href="../index.html" aria-label="Začetna stran" title="Začetna stran">🏠<span>Začetna stran</span></a>
+    <button id="prevBtn" aria-label="Prejšnja stran">← Nazaj</button>
+    <div class="dots" id="dots"></div>
+    <div class="page-count" id="pageCount"></div>
+    <button id="nextBtn" aria-label="Naslednja stran">Naprej →</button>
+  </div>
+
+</div>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCount = document.getElementById('pageCount');
+  let current = 0;
+
+  pages.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Stran ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function render(){
+    pages.forEach((p, i) => p.classList.toggle('active', i === current));
+    Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === pages.length - 1;
+    pageCount.textContent = (current + 1) + ' / ' + pages.length;
+  }
+
+  function goTo(i){
+    current = Math.max(0, Math.min(pages.length - 1, i));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){
+      e.preventDefault();
+      goTo(current + 1);
+    }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){
+      e.preventDefault();
+      goTo(current - 1);
+    }
+  });
+
+  render();
+
+  (function(){
+    const btn = document.getElementById('kopirajBtn');
+    const naslov = document.getElementById('pdfNaslov');
+    if(!btn || !naslov) return;
+    function fallback(t){
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function sporoci(t){
+      btn.textContent = t;
+      setTimeout(() => { btn.textContent = 'Kopiraj naslov'; }, 2500);
+    }
+    btn.addEventListener('click', () => {
+      const t = naslov.textContent.trim();
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(t).then(() => sporoci('Kopirano!'), () => sporoci(fallback(t) ? 'Kopirano!' : 'Označite in kopirajte ročno'));
+      } else {
+        sporoci(fallback(t) ? 'Kopirano!' : 'Označite in kopirajte ročno');
+      }
+    });
+  })();
+</script>
+
+<style>.odg{font:inherit;padding:6px 16px;margin-right:8px;border-radius:10px;border:2px solid var(--teal);background:none;color:var(--ink);cursor:pointer}</style>
+<script>document.querySelectorAll('.odg').forEach(b=>b.onclick=()=>{b.parentNode.querySelector('b[aria-live]').textContent=b.dataset.ok==='1'?'Pravilno.':'Premislite še enkrat.'});</script>
+</body>
+</html>
