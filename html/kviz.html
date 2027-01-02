@@ -478,7 +478,7 @@ if(!ok){location.replace('../index.html#kvizi');}})();
         
         <!-- Footer -->
         <div class="footer">
-            <p>Ustvarjeno z 🐬 <span class="deepseek">Deep Seek</span> · <span class="zadnja-sprememba">📅 Zadnja sprememba: 2026-08-25</span></p>
+            <p>Ustvarjeno z 🐬 <span class="deepseek">ChatGPT 6</span> · <span class="zadnja-sprememba">📅 Zadnja sprememba: 2027-01-02</span></p>
         </div>
     </div>
 
@@ -677,32 +677,47 @@ if(!ok){location.replace('../index.html#kvizi');}})();
         function vprasajZaIme() {
             return new Promise(resolve => {
                 const ozadje = document.createElement('div');
-                ozadje.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+                ozadje.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;z-index:9999;padding:16px;overflow:auto;';
+                const slogOznake = 'display:block;text-align:left;margin:10px 0 4px;font-size:18px;';
+                const slogPolja = 'width:100%;font-size:20px;padding:12px;border-radius:10px;border:2px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);box-sizing:border-box;';
                 ozadje.innerHTML = `
-                    <div role="dialog" aria-modal="true" aria-labelledby="imeNaslov" style="background:var(--bg-container);color:var(--text-primary);border:2px solid var(--accent);border-radius:16px;padding:28px;max-width:420px;width:100%;text-align:center;">
-                        <h2 id="imeNaslov" style="margin:0 0 12px;">👤 Vpišite svoje ime</h2>
-                        <p style="margin:0 0 16px;color:var(--text-secondary);">Ime se bo zapisalo skupaj z rezultatom kviza.</p>
-                        <input id="imeVnos" type="text" autocomplete="name" maxlength="60" style="width:100%;font-size:20px;padding:12px;border-radius:10px;border:2px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);box-sizing:border-box;">
-                        <div id="imeNapaka" style="color:var(--wrong);min-height:24px;margin-top:8px;"></div>
+                    <div role="dialog" aria-modal="true" aria-labelledby="imeNaslov" style="background:var(--bg-container);color:var(--text-primary);border:2px solid var(--accent);border-radius:16px;padding:28px;max-width:420px;width:100%;text-align:center;margin:auto;">
+                        <h2 id="imeNaslov" style="margin:0 0 12px;">👤 Vpišite ime in priimek</h2>
+                        <p style="margin:0 0 8px;color:var(--text-secondary);">Oboje se bo zapisalo skupaj z rezultatom kviza.</p>
+                        <label for="imeVnos" style="${slogOznake}">Ime</label>
+                        <input id="imeVnos" type="text" autocomplete="given-name" maxlength="40" style="${slogPolja}">
+                        <label for="priimekVnos" style="${slogOznake}">Priimek</label>
+                        <input id="priimekVnos" type="text" autocomplete="family-name" maxlength="40" style="${slogPolja}">
+                        <div id="imeNapaka" role="alert" style="color:var(--wrong);min-height:24px;margin-top:8px;"></div>
                         <button id="imeGumb" style="margin-top:8px;font-size:20px;padding:12px 28px;border:none;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;">Začni kviz</button>
                     </div>`;
                 document.body.appendChild(ozadje);
-                const vnos = ozadje.querySelector('#imeVnos');
-                try { vnos.value = localStorage.getItem('kvizIme') || ''; } catch (e) {}
-                vnos.focus();
+                const ime = ozadje.querySelector('#imeVnos');
+                const priimek = ozadje.querySelector('#priimekVnos');
+                try {
+                    ime.value = localStorage.getItem('kvizIme') || '';
+                    priimek.value = localStorage.getItem('kvizPriimek') || '';
+                } catch (e) {}
+                ime.focus();
                 const potrdi = () => {
-                    const ime = vnos.value.trim();
-                    if (ime.length < 2) {
-                        ozadje.querySelector('#imeNapaka').textContent = 'Prosimo, vpišite ime (vsaj dve črki).';
+                    const i = ime.value.trim();
+                    const p = priimek.value.trim();
+                    if (i.length < 2 || p.length < 2) {
+                        ozadje.querySelector('#imeNapaka').textContent = 'Prosimo, vpišite ime in priimek (vsak vsaj dve črki).';
+                        (i.length < 2 ? ime : priimek).focus();
                         return;
                     }
-                    try { localStorage.setItem('kvizIme', ime); } catch (e) {}
-                    imeUdelezenca = ime;
+                    try {
+                        localStorage.setItem('kvizIme', i);
+                        localStorage.setItem('kvizPriimek', p);
+                    } catch (e) {}
+                    imeUdelezenca = i + ' ' + p;
                     ozadje.remove();
                     resolve();
                 };
                 ozadje.querySelector('#imeGumb').addEventListener('click', potrdi);
-                vnos.addEventListener('keydown', e => { if (e.key === 'Enter') potrdi(); });
+                ime.addEventListener('keydown', e => { if (e.key === 'Enter') priimek.focus(); });
+                priimek.addEventListener('keydown', e => { if (e.key === 'Enter') potrdi(); });
             });
         }
 
@@ -996,7 +1011,7 @@ if(!ok){location.replace('../index.html#kvizi');}})();
         // TIPKA PRESLEDEK
         // ============================================================
         document.addEventListener('keydown', function(e) {
-            if (e.code === 'Space') {
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
                 e.preventDefault();
                 const vsebina = document.getElementById('vsebina');
                 if (!zakljuceno && vsebina.querySelector('.vprasanje')) {
@@ -1045,7 +1060,8 @@ if(!ok){location.replace('../index.html#kvizi');}})();
             }
             
             const kvizIme = getParam('kviz');
-            shraniResenKviz(kvizIme);
+            // Kviz velja za rešenega šele pri oceni 3 ali več (vsaj 60 %)
+            if (odstotek >= 60) shraniResenKviz(kvizIme);
             posljiRezultat(kvizIme, pravilni, skupaj, odstotek, ocenaBesedilo);
             
             prikaziRezultat(pravilni, skupaj, odstotek, ocenaBesedilo, ocenaBarva);

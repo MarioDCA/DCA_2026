@@ -5,252 +5,252 @@
     {
       "question": "Kaj je operacijski sistem Windows?",
       "options": [
-        "Protivirusni program.",
-        "Program za pisanje besedil.",
-        "Program, ki omogoča delovanje računalnika in drugih programov."
-      ],
-      "correct": 2,
-      "explanation": "Windows je operacijski sistem, ki upravlja vse dele računalnika. Brez njega računalnik ne bi mogel poganjati programov, kot so Word, Chrome ali Excel."
-    },
-    {
-      "question": "Kaj predstavlja namizje (Desktop)?",
-      "options": [
-        "Glavni zaslon sistema Windows z ikonami in opravilno vrstico.",
-        "Program za urejanje fotografij.",
-        "Mapa z dokumenti."
-      ],
-      "correct": 0,
-      "explanation": "Namizje je prvi zaslon, ki ga vidite po prijavi v Windows. Na njem so ikone programov in datotek ter opravilna vrstica, ki omogoča hiter dostop do pogosto uporabljenih funkcij."
-    },
-    {
-      "question": "Čemu je namenjen gumb Start?",
-      "options": [
-        "Za shranjevanje dokumentov.",
-        "Za dostop do programov, nastavitev in možnosti izklopa računalnika.",
-        "Za odpiranje interneta."
+        "Program za zaščito pred virusi.",
+        "Sistem, ki upravlja računalnik in omogoča uporabo programov.",
+        "Program za urejanje dokumentov."
       ],
       "correct": 1,
-      "explanation": "Gumb Start je izhodišče za skoraj vse pomembne funkcije v sistemu Windows. Z njim odpiramo programe, nastavitve, dokumente in izklapljamo računalnik."
+      "explanation": "Windows je operacijski sistem. Skrbi za sodelovanje strojne opreme, upravlja datoteke, pomnilnik in naprave ter omogoča zagon programov. Obstajajo tudi drugi operacijski sistemi, na primer macOS in Linux."
     },
     {
-      "question": "Kaj običajno naredi dvojni klik z levim gumbom miške na ikoni programa?",
+      "question": "Po prijavi v Windows vidite ozadje, nekaj ikon in vrstico na dnu zaslona. Kako imenujemo ta delovni prostor?",
       "options": [
-        "Odpre program.",
-        "Označi program.",
-        "Izbriše program."
+        "Namizje.",
+        "Raziskovalec datotek.",
+        "Nadzorna plošča."
       ],
       "correct": 0,
-      "explanation": "Dvojni klik je najpogostejši način za odpiranje programov ali datotek. Z enim klikom datoteko označimo (izberemo), z dvojnim pa jo odpremo in zaženemo ustrezni program."
+      "explanation": "Namizje je osnovni delovni prostor sistema Windows. Na njem so lahko bližnjice do programov in datotek, spodaj pa je običajno opravilna vrstica."
     },
     {
-      "question": "Čemu je namenjen desni gumb miške?",
-      "options": [
-        "Za zapiranje računalnika.",
-        "Za povečavo zaslona.",
-        "Za prikaz dodatnih možnosti (priročnega menija)."
-      ],
-      "correct": 2,
-      "explanation": "Desni klik odpre priročni meni z možnostmi, ki so odvisne od tega, na kaj ste kliknili. Na primer, na namizju lahko z desnim klikom spremenite ozadje ali ustvarite novo mapo."
-    },
-    {
-      "question": "Kaj pomeni znak X v zgornjem desnem kotu okna?",
-      "options": [
-        "Zapre trenutno okno ali program.",
-        "Zmanjša velikost besedila.",
-        "Poveča okno."
-      ],
-      "correct": 0,
-      "explanation": "Klik na X zapre odprto okno in s tem tudi program, če je bilo okno edino. Če dokument ni shranjen, vas Windows običajno vpraša, ali želite shraniti spremembe."
-    },
-    {
-      "question": "Kaj se zgodi, če kliknete gumb z znakom – (vodoravna črta)?",
-      "options": [
-        "Izbriše trenutno datoteko.",
-        "Zapre program.",
-        "Okno se skrije v opravilno vrstico, program pa ostane odprt."
-      ],
-      "correct": 2,
-      "explanation": "To imenujemo pomanjšanje okna. Program še vedno deluje v ozadju in ga lahko kadar koli znova prikažete s klikom na njegov gumb v opravilni vrstici."
-    },
-    {
-      "question": "Kaj je opravilna vrstica?",
-      "options": [
-        "Seznam vseh datotek na računalniku.",
-        "Vrstica, kjer so gumb Start, odprti programi in sistemske ikone.",
-        "Mapa z dokumenti."
-      ],
-      "correct": 1,
-      "explanation": "Opravilna vrstica je vrstica na dnu zaslona, ki vsebuje gumb Start, ikone odprtih programov in sistemske ikone (ura, glasnost, omrežje). Omogoča hitro preklapljanje med programi."
-    },
-    {
-      "question": "Kaj predstavlja ikona Koš?",
-      "options": [
-        "Mapo za fotografije.",
-        "Program za čiščenje računalnika.",
-        "Mesto, kamor se začasno shranijo izbrisane datoteke."
-      ],
-      "correct": 2,
-      "explanation": "Koš je začasno skladišče za izbrisane datoteke. Če datoteko pomotoma izbrišete, jo lahko iz Koša obnovite, dokler ga ne izpraznite. Po izpraznitvi datoteke trajno izgubite."
-    },
-    {
-      "question": "Kako praviloma izberete eno datoteko?",
-      "options": [
-        "Premaknete kazalec nad datoteko.",
-        "Enkrat kliknete nanjo z levim gumbom miške.",
-        "Dvakrat kliknete z desnim gumbom."
-      ],
-      "correct": 1,
-      "explanation": "En klik datoteko označi (izbere), kar omogoča nadaljnje ukrepe (kopiranje, brisanje, premikanje). Dvojni klik pa datoteko običajno odpre v ustreznem programu."
-    },
-    {
-      "question": "Kako pravilno izklopimo računalnik z Windows?",
-      "options": [
-        "Kliknemo Start → Napajanje → Zaustavitev sistema.",
-        "Pritisnemo tipko Delete na tipkovnici.",
-        "Z gumbom za izklop na električni vtičnici."
-      ],
-      "correct": 0,
-      "explanation": "Pravilna zaustavitev omogoči, da Windows varno zapre vse programe in shrani potrebne podatke. Nepravilno izklapljanje (npr. izklop iz elektrike) lahko povzroči izgubo podatkov ali okvaro sistema."
-    },
-    {
-      "question": "Kaj naredimo, če se program ne odziva več?",
-      "options": [
-        "Počakamo nekaj časa ali program zapremo prek Upravitelja opravil.",
-        "Izbrišemo program iz računalnika.",
-        "Takoj izklopimo računalnik iz elektrike."
-      ],
-      "correct": 0,
-      "explanation": "Včasih se program zaradi napake 'zamrzne' (neha se odzivati). Najprej počakamo nekaj sekund, če se ne odzove, ga zapremo prek Upravitelja opravil (Ctrl + Alt + Delete). Ni ga treba takoj odstraniti ali izklopiti računalnika."
-    },
-    {
-      "question": "Kaj je mapa v sistemu Windows?",
-      "options": [
-        "Vrsta računalniškega virusa.",
-        "Program za internet.",
-        "Mesto, kjer organizirano shranjujemo datoteke."
-      ],
-      "correct": 2,
-      "explanation": "Mape so kot predali v omari – pomagajo nam organizirati datoteke. V mapah hranimo dokumente, fotografije, glasbo in druge datoteke, da jih lažje najdemo."
-    },
-    {
-      "question": "Kaj je datoteka?",
-      "options": [
-        "Gumb na tipkovnici.",
-        "Shranjena vsebina, na primer dokument, fotografija ali glasba.",
-        "Vrsta računalniškega zaslona."
-      ],
-      "correct": 1,
-      "explanation": "Datoteka je osnovna enota za shranjevanje podatkov na računalniku. Vsaka datoteka ima svoje ime in pripono (npr. .docx za Wordov dokument, .jpg za fotografijo, .mp3 za glasbo)."
-    },
-    {
-      "question": "Kaj pomeni, da datoteko shranimo?",
-      "options": [
-        "Shranimo spremembe, da jih lahko pozneje ponovno odpremo.",
-        "Pošljemo jo v Koš.",
-        "Izbrišemo jo iz računalnika."
-      ],
-      "correct": 0,
-      "explanation": "Shranjevanje pomeni, da trenutne spremembe v datoteki zapišemo na trdi disk. Če dokumenta ne shranimo pred zaprtjem, vse spremembe izgubimo."
-    },
-    {
-      "question": "Kje običajno najdemo program Raziskovalec datotek?",
+      "question": "Želite odpreti program, poiskati nastavitev ali izklopiti računalnik. Kje je najprimernejše izhodišče?",
       "options": [
         "V Košu.",
-        "Samo na internetu.",
-        "V opravilni vrstici ali prek menija Start."
-      ],
-      "correct": 2,
-      "explanation": "Raziskovalec datotek (ikona rumene mape) je program za pregledovanje in upravljanje datotek in map na računalniku. Najdete ga v opravilni vrstici ali v meniju Start."
-    },
-    {
-      "question": "Kaj pomeni bližnjica na namizju?",
-      "options": [
-        "Ikona, ki omogoča hitrejši dostop do programa ali datoteke.",
-        "Datoteka, ki je ni mogoče izbrisati.",
-        "Kopija celotnega programa."
-      ],
-      "correct": 0,
-      "explanation": "Bližnjica je povezava do programa ali datoteke. Če izbrišemo bližnjico, izbrišemo samo povezavo, ne pa tudi programa ali datoteke, na katero kaže."
-    },
-    {
-      "question": "Kako premaknemo okno programa po zaslonu?",
-      "options": [
-        "Kliknemo gumb Start.",
-        "Povlečemo naslovno vrstico okna z miško.",
-        "Pritisnemo tipko Enter."
+        "V meniju Start.",
+        "V opravilnem oknu programa."
       ],
       "correct": 1,
-      "explanation": "Okno premaknemo tako, da kliknemo na naslovno vrstico (zgornji rob okna) in jo z miško povlečemo na želeno mesto. To omogoča boljšo organizacijo odprtih oken."
+      "explanation": "Meni Start omogoča dostop do programov, iskanja, nastavitev in možnosti napajanja. Videz menija se med Windows 10 in 11 nekoliko razlikuje."
     },
     {
-      "question": "Kaj naredi kombinacija tipk Ctrl + C?",
+      "question": "V Raziskovalcu datotek želite odpreti dokument. Kaj običajno storite?",
       "options": [
-        "Kopira izbrano besedilo ali datoteko.",
-        "Izklopi računalnik.",
-        "Zapre program."
-      ],
-      "correct": 0,
-      "explanation": "Ctrl + C je bližnjica za kopiranje (Copy). Izbrano besedilo ali datoteko kopira v začasni pomnilnik (odložišče). Nato jo lahko z Ctrl + V prilepite na drugo mesto."
-    },
-    {
-      "question": "Kaj naredi kombinacija tipk Ctrl + V?",
-      "options": [
-        "Prilepi prej kopirano vsebino.",
-        "Odpre meni Start.",
-        "Izbriše izbrano vsebino."
-      ],
-      "correct": 0,
-      "explanation": "Ctrl + V je bližnjica za lepljenje (Paste). Prilepi vsebino, ki ste jo predhodno kopirali (Ctrl + C) ali izrezali (Ctrl + X), na trenutno mesto."
-    },
-    {
-      "question": "Čemu služi tipka Delete?",
-      "options": [
-        "Za odpiranje interneta.",
-        "Za povečanje glasnosti.",
-        "Za brisanje izbrane vsebine ali datotek."
-      ],
-      "correct": 2,
-      "explanation": "Tipka Delete izbriše izbrano vsebino (besedilo, datoteko ali mapo). Izbrisane datoteke se običajno premaknejo v Koš, od koder jih lahko še obnovite."
-    },
-    {
-      "question": "Kaj pomeni, da program pripnemo na opravilno vrstico?",
-      "options": [
-        "Program se samodejno zažene vsakič, ko vklopimo računalnik.",
-        "Program ostane viden v opravilni vrstici tudi, ko ga zapremo, za hiter dostop.",
-        "Program se izbriše z računalnika."
+        "Enkrat kliknete datoteko in počakate.",
+        "Dvakrat hitro kliknete datoteko z levim gumbom miške.",
+        "Kliknete datoteko z desnim gumbom in izberete Izbriši."
       ],
       "correct": 1,
-      "explanation": "Če program pripnete na opravilno vrstico, ostane njegova ikona tam tudi po zaprtju. To vam omogoča, da program hitro zaženete z enim klikom, ne da bi ga morali iskati v meniju Start. To naredite z desnim klikom na ikono programa in izbiro 'Pripni na opravilno vrstico'."
+      "explanation": "Dvojni klik običajno odpre datoteko v programu, ki je zanjo določen. En klik jo praviloma samo označi, desni klik pa odpre priročni meni."
     },
     {
-      "question": "Zakaj je dobro imeti varnostno kopijo pomembnih datotek?",
+      "question": "Z desnim klikom na prazno mesto namizja želite poiskati možnost za ustvarjanje nove mape. Kaj se odpre?",
       "options": [
-        "Da se poveča velikost zaslona.",
-        "Da računalnik dela počasneje.",
-        "Da jih lahko obnovimo ob okvari ali izgubi podatkov."
+        "Priročni meni z možnostmi za izbrano mesto.",
+        "Meni za izklop računalnika.",
+        "Seznam vseh odprtih programov."
+      ],
+      "correct": 0,
+      "explanation": "Desni klik odpre priročni oziroma kontekstni meni. Njegove možnosti so odvisne od tega, kam kliknete: na namizje, datoteko, mapo ali ikono programa."
+    },
+    {
+      "question": "V dokumentu ste naredili spremembe, ki jih še niste shranili. Kaj se lahko zgodi, ko kliknete X?",
+      "options": [
+        "Okno se vedno zapre brez opozorila.",
+        "Windows samodejno shrani vse spremembe v vsaki aplikaciji.",
+        "Program vas lahko vpraša, ali želite spremembe shraniti."
       ],
       "correct": 2,
-      "explanation": "Varnostna kopija (backup) je dodatna kopija pomembnih datotek. Če se računalnik pokvari, ga ukradejo ali pride do izgube podatkov, lahko datoteke obnovite iz varnostne kopije."
+      "explanation": "X zapre trenutno okno. Če dokument vsebuje neshranjene spremembe, vas program običajno vpraša, ali jih želite shraniti, zavreči ali preklicati zapiranje."
     },
     {
-      "question": "Kaj pomeni obvestilo Windows Update?",
+      "question": "Med delom želite začasno umakniti okno, vendar naj program še naprej deluje. Kateri gumb uporabite?",
       "options": [
-        "Sporočilo za izbris vseh programov.",
-        "Obvestilo o posodobitvah sistema Windows.",
-        "Opozorilo, da zmanjkuje prostora za fotografije."
+        "X.",
+        "– (pomanjšaj).",
+        "□ (maksimiraj)."
       ],
       "correct": 1,
-      "explanation": "Windows Update je Microsoftova storitev za redno posodabljanje operacijskega sistema. Posodobitve izboljšajo varnost, odpravljajo napake in dodajajo nove funkcije."
+      "explanation": "Gumb z vodoravno črto pomanjša okno v opravilno vrstico. Program ostane odprt. X zapre okno, gumb za maksimiranje pa poveča okno."
     },
     {
-      "question": "Kaj storimo, če želimo poiskati program ali datoteko v Windows?",
+      "question": "Imate odprtih več programov in želite preklopiti na drugega. Kateri del Windows vam pri tem običajno pomaga?",
       "options": [
-        "Izklopimo računalnik.",
-        "Ponovno namestimo Windows.",
-        "Uporabimo iskalno polje v meniju Start."
+        "Opravilna vrstica.",
+        "Koš.",
+        "Ozadje namizja."
+      ],
+      "correct": 0,
+      "explanation": "Opravilna vrstica prikazuje ikone odprtih oziroma pripetih programov. Z njo lahko hitro preklapljate med okni. Običajno vsebuje tudi Start in sistemsko območje z uro, omrežjem ter glasnostjo."
+    },
+    {
+      "question": "Datoteko ste pomotoma izbrisali s tipko Delete. Kje jo najprej poiščete?",
+      "options": [
+        "V meniju Start.",
+        "V Košu.",
+        "V nastavitvah zaslona."
+      ],
+      "correct": 1,
+      "explanation": "Datoteka, izbrisana z Delete z običajnega lokalnega pogona, se praviloma premakne v Koš. Od tam jo lahko obnovite. Pri trajnem brisanju, nekaterih zunanjih pogonih ali omrežnih mestih to ne velja vedno."
+    },
+    {
+      "question": "V Raziskovalcu želite označiti datoteko, ne da bi jo odprli. Kaj naredite?",
+      "options": [
+        "Enkrat kliknete njeno ime ali ikono.",
+        "Dvakrat kliknete njeno ime.",
+        "Povlečete jo v Koš."
+      ],
+      "correct": 0,
+      "explanation": "En klik datoteko označi. Nato jo lahko kopirate, premaknete, preimenujete ali izbrišete. Dvojni klik jo običajno odpre."
+    },
+    {
+      "question": "Računalnik želite pravilno izklopiti, ker končujete delo. Kaj je najboljši postopek?",
+      "options": [
+        "Izvlečete napajalni kabel.",
+        "Izberete Start → Napajanje → Zaustavitev sistema.",
+        "Pritisnete tipko Delete in zaprete pokrov."
+      ],
+      "correct": 1,
+      "explanation": "Ukaz Zaustavitev sistema omogoči Windows, da zaključi delo in zapre programe. Pred tem shranite dokumente. Izklop z odklopom elektrike lahko povzroči izgubo podatkov ali težave."
+    },
+    {
+      "question": "Program se ne odziva. Kateri je primeren prvi postopek, če se po kratkem čakanju ne odzove?",
+      "options": [
+        "Odprete Upravitelja opravil in poskusite končati neodzivno opravilo.",
+        "Izbrišete mapo Windows.",
+        "Izklopite računalnik tako, da izvlečete kabel."
+      ],
+      "correct": 0,
+      "explanation": "Najprej počakajte, saj je program lahko začasno zaseden. Če se ne odzove, odprite Upravitelja opravil s Ctrl + Shift + Esc, izberite program in uporabite Končaj opravilo. S tem lahko izgubite neshranjeno delo."
+    },
+    {
+      "question": "Želite urediti dokumente po temah, da jih boste lažje našli. Kaj ustvarite?",
+      "options": [
+        "Novo bližnjico.",
+        "Novo mapo.",
+        "Novo okno brskalnika."
+      ],
+      "correct": 1,
+      "explanation": "Mapa je vsebnik za organiziranje datotek in drugih map. Na primer, ustvarite lahko mape za račune, fotografije ali gradiva tečaja."
+    },
+    {
+      "question": "Katera od naštetih stvari je datoteka?",
+      "options": [
+        "Mapa z imenom Fotografije.",
+        "Opravilna vrstica.",
+        "Fotografija, shranjena v računalniku."
       ],
       "correct": 2,
-      "explanation": "Windows ima vgrajeno iskanje, ki ga najdete v meniju Start ali poleg njega. Vpišete lahko ime programa, datoteke ali nastavitve in Windows vam bo prikazal ustrezne rezultate."
+      "explanation": "Datoteka vsebuje shranjene podatke, na primer besedilo, fotografijo ali zvok. Mapa pa je namenjena organiziranju datotek. Ime datoteke ima pogosto pripono, ki nakazuje vrsto, na primer .jpg ali .docx."
+    },
+    {
+      "question": "Uredili ste dokument in želite, da bodo spremembe ostale tudi po zaprtju programa. Kaj morate storiti?",
+      "options": [
+        "Dokument shraniti.",
+        "Dokument pomanjšati.",
+        "Odpreti meni Start."
+      ],
+      "correct": 0,
+      "explanation": "Shranjevanje zapiše spremembe v datoteko na pomnilniški pogon, na primer SSD ali HDD. Če dokumenta ne shranite, lahko ob zapiranju izgubite zadnje spremembe."
+    },
+    {
+      "question": "Želite pregledovati mape, kopirati datoteke in jih premikati med mapami. Kateri program uporabite?",
+      "options": [
+        "Spletni brskalnik.",
+        "Raziskovalec datotek.",
+        "Upravitelj opravil."
+      ],
+      "correct": 1,
+      "explanation": "Raziskovalec datotek je namenjen pregledovanju in upravljanju datotek ter map. Običajno ga prepoznate po ikoni rumene mape; odprete ga lahko tudi s kombinacijo Win + E."
+    },
+    {
+      "question": "Na namizju imate bližnjico do programa. Če izbrišete samo to bližnjico, kaj se praviloma zgodi?",
+      "options": [
+        "Izbriše se tudi nameščeni program.",
+        "Izbrišejo se vsi dokumenti programa.",
+        "Odstrani se bližnjica, program pa ostane nameščen."
+      ],
+      "correct": 2,
+      "explanation": "Bližnjica je povezava do programa ali datoteke, ne pa sam program. Če izbrišete bližnjico, cilj praviloma ostane. Pazite pa, da v meniju ne izberete odstranitve programa."
+    },
+    {
+      "question": "Okno programa želite premakniti na drugo stran zaslona. Kaj storite?",
+      "options": [
+        "Povlečete naslovno vrstico okna.",
+        "Povlečete ikono v Koš.",
+        "Kliknete uro v opravilni vrstici."
+      ],
+      "correct": 0,
+      "explanation": "Okno premaknete tako, da z miško primete naslovno vrstico in jo povlečete. Če je okno maksimirano čez ves zaslon, ga boste morda morali najprej obnoviti na manjšo velikost."
+    },
+    {
+      "question": "V besedilu ste označili stavek in ga želite kopirati, da bo ostal tudi na prvotnem mestu. Katero kombinacijo uporabite?",
+      "options": [
+        "Ctrl + X.",
+        "Ctrl + C.",
+        "Ctrl + V."
+      ],
+      "correct": 1,
+      "explanation": "Ctrl + C kopira označeno vsebino v odložišče, izvirnik pa ostane na mestu. Ctrl + X vsebino izreže, Ctrl + V pa jo prilepi."
+    },
+    {
+      "question": "Besedilo ste kopirali s Ctrl + C. Kako ga vstavite na drugo mesto?",
+      "options": [
+        "Ctrl + V.",
+        "Ctrl + Z.",
+        "Ctrl + A."
+      ],
+      "correct": 0,
+      "explanation": "Ctrl + V prilepi vsebino iz odložišča na mesto kazalca oziroma v izbrano mapo. Ctrl + Z razveljavi zadnje dejanje, Ctrl + A pa običajno izbere vse."
+    },
+    {
+      "question": "V Raziskovalcu ste označili datoteko in pritisnili Delete. Kaj se običajno zgodi?",
+      "options": [
+        "Datoteka se premakne v Koš.",
+        "Datoteka se samodejno kopira v Dokumente.",
+        "Datoteka se odpre v privzetem programu."
+      ],
+      "correct": 0,
+      "explanation": "Pri običajnem brisanju lokalne datoteke se ta premakne v Koš, od koder jo lahko obnovite. Če uporabite Shift + Delete ali brišete z določenih mest, je lahko izbris trajen."
+    },
+    {
+      "question": "Program pogosto uporabljate in želite, da bo njegova ikona ostala v opravilni vrstici tudi po zaprtju programa. Kaj naredite?",
+      "options": [
+        "Program pripnete na opravilno vrstico.",
+        "Program premaknete v Koš.",
+        "Program nastavite kot privzeti brskalnik."
+      ],
+      "correct": 0,
+      "explanation": "Pripeta ikona ostane v opravilni vrstici tudi, ko program ni odprt, zato ga lahko hitro zaženete. Pripenjanje ne pomeni, da se program samodejno zažene ob vklopu računalnika."
+    },
+    {
+      "question": "Računalnik se pokvari, vi pa izgubite dostop do datotek na njem. Zakaj je koristna varnostna kopija?",
+      "options": [
+        "Ker poveča hitrost interneta.",
+        "Ker omogoča obnovitev kopiranih podatkov.",
+        "Ker prepreči vse okvare računalnika."
+      ],
+      "correct": 1,
+      "explanation": "Varnostna kopija je dodatna kopija podatkov, shranjena ločeno od izvirnika. Pomaga ob okvari, kraji ali nenamernem izbrisu, vendar ne prepreči okvare računalnika. Kopija naj ne bo stalno izpostavljena istim tveganjem kot izvirnik."
+    },
+    {
+      "question": "Windows vas obvesti, da so na voljo posodobitve. Zakaj jih je praviloma smiselno nameščati?",
+      "options": [
+        "Ker predvsem izboljšujejo varnost in odpravljajo napake.",
+        "Ker vsaka posodobitev odstrani vse nameščene programe.",
+        "Ker posodobitve vedno povečajo hitrost računalnika."
+      ],
+      "correct": 0,
+      "explanation": "Windows Update dostavlja varnostne popravke, popravke napak in včasih nove funkcije. Posodobitev ne zagotavlja, da bo računalnik hitrejši, vendar je redno nameščanje varnostnih posodobitev pomembno."
+    },
+    {
+      "question": "Ne spomnite se, kje je nameščen program, ki ga želite zagnati. Kako ga najlažje poiščete?",
+      "options": [
+        "Odprete Koš in iščete po njem.",
+        "Uporabite iskanje v meniju Start in vpišete ime programa.",
+        "Ponovno namestite Windows."
+      ],
+      "correct": 1,
+      "explanation": "Iskanje v meniju Start lahko poišče programe, datoteke in nastavitve. Vpišite del imena in preglejte rezultate; pri datotekah je koristno poznati tudi mapo ali vrsto datoteke."
     }
   ]
 }

@@ -1,0 +1,2 @@
+slednica 2: naveden je tudi 'dokumnt'. razloži kaj bi naj to pomenili, gre za pdf dokument, ki je lahko navodilo za uporabo, račun ali kaj tretjega.
+V stavku 'Vsaka datoteka ima ime in končnico. Ta beseda 'končnica' naj bo oranžno obarvana, enako kot je v levem okvirju. To upoštevaj tudi v tem tekstu: Končnico po navadi sestavljajo 3 črke (oranžno), ponekod 4 (oranžno) (Word: docx, Excel: xlsx). K tekstu 'Datoteke hranimo v mapah, ki so kot predali v omari.' pred piko dodaj (glede map preveri predavanje 7: Delo z Raziskovalcem v sistemu Windows).
